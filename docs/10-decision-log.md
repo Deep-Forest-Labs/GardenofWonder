@@ -5,6 +5,370 @@ not the diff — git already has the diff.
 
 ---
 
+## 2026-09-02 (ruling) — The curtain and the drip: reveals become moments, and the shop learns to grow
+
+**The owner adopted recommendations 1 and 2 of the celebratory-progression pass** (pressure-tested
+the same day — three researchers on the repo's truth, the project's own law, and the market; the
+market's verdict: the genre's winners lock visibly and never hide their shops, and the toxic shape
+is hidden + missable + random). **The seed curtain**: open seeds, then the next locked seed exactly
+as today's full-price advert (the "six times everything I've earned" wall stays on screen — its
+feeling is load-bearing), then silhouette-and-`???` rows with one directional hint each, the same
+grammar in picker and Almanac, the Almanac's 19 denominator kept so the collection stays legibly
+finishable. **The upgrade drip**: the shop opens with four cards — Power Punch, Quick Grip, Lucky
+Charm, Combo Coil, the owner's own list, all four verified as the real `short` names — and the
+rest reveal progressively; their cost rebalance belongs to phase 4 and no cost moves in this pass.
+
+**Rulings inside it:**
+
+- **The reveal trigger keys on the earnings ledger, never on Turn count.** Turn-keyed reveals
+  re-import the deleted veterancy family (a term that rewards turn count is the exploit, whatever
+  its size) and would lag for exactly the casual player the design favours. **The owner set the
+  threshold: a seed reveals at 85% of its unlock price** (`f = 0.85`, in data, remote-tunable),
+  keyed to the lifetime ledger so it is monotone across Turns. The law it must prove by sim-test
+  exit code: **no moment may exist where a seed is affordable and still hidden.** The Turn's
+  ceremony stages the *celebration* of reveals; the ledger owns the *fact*.
+- **The reveal is a moment**: a popup with custom owner-provided art and the seed's full stats in
+  advert form (the Numbers rule applies to reveals too), and the seed is still purchased from the
+  picker as ever.
+- **A reusable milestone-popup system gets built once** — the owner's explicit ask, so popups are
+  never rebuilt per feature. The What's New dialog's bones are the base; the spec carries its
+  guardrails (never two popups, never a session-start gauntlet, sacred moments stay clean).
+- **Reveal flags are lifetime** — top-level beside `seedUnlocks`, never cleared by any path, the
+  Turn included; existing saves grandfather fully revealed (re-hiding buys no surprise and sells a
+  visible regression).
+- The 2026-08-13 **"mystery names rejected" entry is superseded** — both its premises (level
+  gates; a picker that shows everything either way) are retired; a note now sits on that entry.
+
+**Parked with constraints, not designed: the golden seed** — the owner's starter-pack idea, added
+to doc 37's menu with its guardrails named at proposal time rather than discovered at build time.
+
+**Rejected:** turn-count reveal triggers (above); hiding the next wall (the advert row is the
+first wall's phenomenology — both docs 31 and 33 preserve it by name); absent rows anywhere (the
+shipped law is "a locked thing you can see is a goal, and a missing one is nothing"); re-hiding on
+migration; and any `???` slot that is missable, time-windowed, or reachable by a paid currency —
+the last is a PEGI rating cliff, not a taste call.
+
+---
+
+## 2026-09-01 (slice C, gate 5) — The gauntlet ran twice, and what it found was mostly invisible to a green suite
+
+**Eight critics over the shipped slice, every finding verified before it was believed.** The
+interesting thing is the shape of what it caught: the suite was green at 1,592 assertions
+throughout, and the four worst findings were things no assertion was ever going to see.
+
+- **Holly failed her own build gate.** Filled in plain black only **three** crown points read
+  against a ruling that says five or more and never two. The cause was arithmetic, not art: the
+  short points alternated to 0.66 of the long ones and topped out at 43.5 units against a petal ring
+  reaching 44, so four of seven were swallowed whole. 0.82 keeps the rhythm and loses none of them.
+  **The alternation, the base radius, the crown length and the petal scale are ONE measurement**,
+  and the code says so now — the next person to move any of them has to re-run the test.
+- **The sleeping face was unreachable code.** A tucked plant is by definition not ripe, so it is
+  never at stage 3, and the shut-eye arcs only existed there. **The entire sleeping study the owner
+  chose had never rendered once.** A screenshot of a ripe board cannot show you that, and neither
+  can a passing test.
+- **A power-up spent in Winter bought nothing**, silently. The band's POWER-UP button is not hidden
+  in a season room and boosts do not reach one, so a tap burned an unrepeatable consumable. The
+  owner's #11 ruling hides the running chip in a room it does not reach; this is the same rule one
+  step earlier, at the moment of spending.
+- **Holly's introduction was spent behind the plant picker.** Tapping a plot is the likeliest first
+  thing anybody does in a new room and it covers the screen; the lines went on drawing behind it and
+  the one-shot burned on lines nobody saw. `sayText()` cannot know — the bubble is genuinely
+  painted, just covered. **The meadow-signpost lesson at one more remove**, and the same answer.
+
+**And two tests that could not fail.** The Turn partition rig replaced `state.seen` with a
+three-key object, so both of this slice's new flags were witnessed at their DEFAULT and "`seen`
+survives the Turn verbatim" was testing nothing; it is built from `defaultState()`'s own keys now.
+And the Winter half of `reconcile()` — which doc 46 calls "new ground, not a mirror" — had no test
+at all. Bill 4 was vacuous for a third reason: `passiveIncomeRate()` returns zero on its first line
+without the drone, so it compared zero to zero. **The bill is 1,642 assertions now.**
+
+**One fix was itself wrong and had to be put back.** The `max-height:700px` rail rule was deleted as
+a leftover of the #11 filter — and it is not one. #11 is about MEANING (a chip doing nothing here
+should not be here); that rule is about SPACE (on a 667-tall phone the bed chip's row and the rail's
+row are the same 48px of band). Restored, and widened to Winter, which collides identically. **Two
+rules that look like one is how a correct rule gets deleted.**
+
+**A third round, from the verifiers' own output, found seven more — and two of them were live.**
+The one-shot was **spent 2.9 seconds after the last line drew** rather than on the draw itself, so a
+player who swiped out in that window got the whole introduction again on their next visit; and a
+**Settings reset taken in Winter** left them standing in a season their save could no longer reach
+(the reset zeroes `turnsCompleted`, `season` is a module local it does not touch, and nothing
+re-evaluates the gate). Both fixed. Plus: every ripe Winter bloom sat **six percent left of centre**
+in its cell, because the stage-3 viewBox was 100 wide from x=6 while every drawing is centred on 50;
+the sky carried a **ruler-straight seam** where a flat haze rect met the gradient; the cell floor
+had **invented four values**, one of them a second frost white two percent from the declared one;
+and the Zs had been put somewhere white **twice** — first over the board's snow rail, then inside
+the top-right cell, which carries its own frost rim. They hang off the board's shoulder now and
+they carry the house outline, which `critters.js` deliberately omits: **that exception was decided
+over a green garden**, and the reason for it inverts over snow.
+
+**And Turn 3's gift was findable only by accident.** Fall gets two coach marks teaching its swipe;
+Winter got none, and `seen.winterSwipe` was written by `goSeason()` and read by nothing. It has a
+mark now, in Fall, pointing at Winter's tab — and the coach guard that suppresses the garden-facing
+marks in a season room had to be **narrowed rather than blanket**, because the season marks point at
+a tab, which is a real visible node there. That `:not(.season)` in the CSS is the same distinction,
+and a blanket JS guard would have silently cancelled the mark it was written beside.
+
+**Rejected:** widening the speech bubble for Holly (every one of her lines is inside the
+37-character budget the game already ships instead — a character does not get its own layout rule);
+a face on the stage-1 seedling (it has no head, the quilt covers the cotyledons, and forcing one is
+art made worse by a rule); and counting `currency` emits as the atomicity assertion (eight harvests
+drip reputation and a level grant emits on its own — the claim that survives is one write to the
+save and a wallet that moved once by the whole payout, and the realistic wrong implementation, a
+loop of eight single harvests, goes red on both).
+
+**Not done: a third clean round.** Every finding is fixed and the suite is green, but the critics
+have not been re-run against the result. That is the honest state of gate 5.
+
+---
+
+## 2026-09-01 (slice C, the referee) — The play model is one file, seeded, and it found two things
+
+**`tools/play-model.js` exists**, and `year-sim.js` and `order-gold.js` both run on it. This is
+docs/11's standing "seed the referee, then use it" item, done because doc 46 made it a prerequisite:
+a Winter arm bolted onto either tool would have been the fourth diverged copy of the same person.
+
+**The extraction was proved before it was believed.** `order-gold.js`'s full report is
+**byte-identical** before and after — that was the acceptance test, run after every step, and it
+caught a divergence nobody had listed: `results.turns` is an ARRAY of turn records in year-sim and a
+COUNTER in order-gold. Five hooks rather than four, and the fifth only surfaced by running it.
+
+**Seeding turned a coin flip into a verdict, and the verdict was already failing.** Five runs of the
+UNSEEDED tool on unmodified code returned FAIL, FAIL, FAIL, OK, FAIL — so bill 17's exit code has
+been reporting noise. It is deterministic now, on a fixed epoch (weather is a function of the clock,
+and the sky changes how fast things grow, so a wall-clock seed measures a different world every run).
+
+**Then the seeded tool failed, and it was MY model rather than the economy.** With Winter on, the
+`smart` cheap-Turn cadence beat casual on lifetime coins; with Winter off it did not. The cause was
+the first draft of `playWinter()`, which refilled every empty Winter plot on every eight-second
+check with the best rung the wallet could afford. That made the CASUAL arm 8% poorer — Winter's
+per-hour rate is far below Summer's *by design*, because the tuck's convenience is paid for in rate,
+so a greedy refill parks the whole wallet in the slowest season in the game. **That is not a finding
+about the economy; it is a model that does not represent a person.** Modelled as the ritual instead
+— collect whenever you look, sow and tuck once on the way out — bill 17 passes both with Winter and
+without.
+
+**A lift on lifetime totals turned out not to be the number, and the tool now says so.** It moves
+with the run length — **+1.4% at ten days, +2.6% at twelve, −16.2% at thirty** — and the sign flip is
+not noise: the arm that plays Winter **turns less often** (16 against 21 over thirty days). The
+casual model rides each year to its wall, Winter's income pushes that wall out, and the Turn is
+where the compounding lives. **Winter buys gold and spends Turns.** Whether that is a cost at all is
+the owner's question: the capital Winter parks is capital a sleeping player was not cycling anyway,
+and a model that charges Winter the full opportunity cost of a wallet nobody is awake to spend is
+being unfair to it. Reported and not tuned.
+
+**So doc 46's own metric is implemented rather than proxied**, which the first pass had skipped: **a
+kept morning is worth a median 23% of that day's income** (spread 8%–52%, over eleven kept mornings
+in thirty days). That is the number that says whether the morning is worth coming back for, and it
+is measured per collect from a pairing the model records as each one lands — it cannot be
+reconstructed afterwards. **The band is the owner's to set**, as doc 46 says in as many words; the
+tool's job is that the number exists and moves when the ladder does.
+
+**Guardrail one passes, and the honest number is the margin.** No rung's single full kept night
+clears both Turn gates at Turns 3–6. But the first version of that assertion priced the mint as
+`mintK*sqrt(net)` — against a **zero** baseline — which treats every night as the player's first and
+overstated the seed side by an order of magnitude. The mint is cumulative, so the question is the
+INCREMENT at the lifetime the player has actually reached, and the tool measures it at the run's own
+Turns 3–6. **The threshold is now reported every run whether it passes or not**: below a lifetime of
+**48.9M gold**, the richest kept night (eight Camellia, net 1.408M) clears both gates on its own, and
+this model's poorest Turn-3-to-6 player sits at 52.5M — **7.5% above it**. That is a thin margin on a
+model that runs hot against doc 33's own year-one target. **Reported, not fixed:** every number in
+`DATA.winter` is provisional and the ladder is the owner's to rule on, and the spec is explicit that
+the builder types the numbers in rather than changing them.
+
+**Guardrail two is reported and not failed on**, as ruled: a ripe bed held through a Turn carries at
+most 2,688,000 gold into a fresh purse — 26.9× the coin gate. Accepted as cosy planning.
+
+---
+
+## 2026-09-01 (slice C, gates 3 and 4) — Winter is playable, and the speech bubble turned out to be two bugs
+
+**The engine shipped first as pure simulation and the surface followed the same day**, because the
+owner spent the spike gate on play rather than on reading. Winter is on `main`, behind its Turn-3
+gate, and it can be walked end to end: plant a bed, tuck it in, sleep a night, collect the morning.
+
+**"Fall's flower cannot speak" was two bugs and only one of them was written down.** The recorded
+half is the node: `#speech` is created inside Summer's flower cell and four separate `display:none`
+rules delete that subtree, so a line spoken anywhere else was written into a node that was not on
+screen. `UI.bindFlower()` now **moves the one node** into whichever hero's cell is on screen. One
+node rather than a bubble per season, deliberately: the id stays `#speech`, which is what
+`tools/capture-screens.js` and `tools/stage-parity.js` both address it by, and there is still one
+`speechEl` for the cooldown to reason about — a per-season copy would have needed a per-season id,
+which is exactly why `ui-fall.js` declined to draw one.
+
+**And then it still did not speak.** `sayText()` refuses while a coach mark is up, and it tested
+`!el.coach.hidden` — but `.in-fall .coach:not(.season)` hides the coach *in CSS* while leaving
+`hidden` false, so every line in a season room was refused before it reached the node. Moving the
+bubble alone fixed nothing a player could see. It asks `offsetParent !== null` now. **Fall's
+`windfall` line has drawn on screen for the first time since Fall shipped**, which is the fix
+docs/11 had been carrying as an open item.
+
+**The rail's room filter landed here rather than waiting for the fix round.** The #11 ruling names
+Winter in its own words, and Winter is the season that makes the rule visible — a booster countdown
+in a room where boosters do nothing is a promise the room cannot keep. It is a **JS filter** rather
+than the shipped half-fix, which hid the whole rail in Fall under a `max-height:700px` media query:
+that took the weather chip with it and did nothing at all on a tall phone. `.rail` keeps its
+`min-height`, so an empty row still holds its box and the board below cannot move.
+
+**Five things the surface decided, each with what was rejected.**
+
+- **One button below the board, and its verb is the bed's state** — Tuck the bed in → Tucked in →
+  Collect all. *Rejected: a tuck button and a Collect All in the same strip.* They would fight for
+  the same 132px, which is a clearance rather than a taste — UPGRADE sits 34px in from the left and
+  POWER-UP 34px in from the right, and neither is hidden in Winter. One button also says the ritual
+  better than two.
+- **Gold stays on the collect alone.** Gold means *you can have this*, and a tuck pays nothing.
+  Tucked takes the **drained paper family**, which is what this game already uses for asleep —
+  *rejected: a cool blue "tucked" tint*, because a state takes the value out of the surface it is
+  already on before it reaches for a hue.
+- **The kept mark is a static frost rim with the glint on top.** *Rejected: a shimmer alone.* Where
+  a state animates, reduced motion needs a static substitute rather than a shorter duration; the
+  Turn button's ready ring was a breathing halo and nothing else, and a player with the preference
+  on had no ready signal at all for weeks.
+- **The Zs belong to the BED, not to each cell.** Eight cells each drifting their own was eight
+  promoted layers and a board saying one thing eight times — and the quilt is over the bed, not
+  over a list. *Rejected: per-cell Zs*, which is what the first pass drew.
+- **Winter's empty-plot marker is Summer's 30%, not Fall's 46%.** Punch list #12 is open on Fall's
+  being oversized; a third size would have made the sweep worse.
+
+**The palette went in at eleven new colours, and the seven that came off it are the interesting
+part.** The first pass was eighteen. Winter's growth bar took a cream well and a frost-blue fill —
+both wrong, and both already answered in the file: a cream well draws a bright line across the
+plant (Fall's own comment says so) and **green means *growing* in every room**, learned once. And a
+"snow" family and a "frost" family that sat two percent apart are one ramp, because frost is snow
+seen closer up. What is left is three declared ramps and one gate literal, all in docs/05 with
+reasons.
+
+**Holly's own two.** Her hot pink is `#ff5d95` — `gp-talker`'s bottom stop, the Summer flower's own
+petal gradient — so the palette gains a *use* rather than a hue and the rivalry says itself. And
+her eyes are `critters.js`'s grammar rather than `flora.js`'s: a **solid ink shape with one white
+shine**, because a white sclera ringed in ink reads as spectacles on a porcelain face. Two passes
+failed that way before the third worked.
+
+**Holly joins the avatar picker fitted**, gated on `seen.hollyIntro` — the flag her introduction
+spends, so wearing her face means you have actually been to her room.
+
+---
+
+## 2026-09-01 (slice C, gate 1) — The two spikes are up, and the owner ruled on all of them at once
+
+**`tools/holly-spike.html` and `tools/winter-spike.html` are live**, and the owner's verdict was
+not an annotation but a delegation: *"go with your recommendation on everything — I need to go in
+there and play with it and see how it feels, versus trying to read over this."* So gate 1 closed
+on the builder's picks, recorded here because a decision nobody wrote down is a decision that gets
+re-litigated. **The motion-gate contract still held**: the spikes were built, pushed and put in
+front of the owner before a line of Winter shipped, and it was the owner who chose to spend the
+gate on play rather than on reading.
+
+**The picks, each with the reason that decided it:**
+
+| Question | Ruled | Why |
+| --- | --- | --- |
+| Holly's look | **Take A, the Crown** | Seven frost points, rose-form plum, pink showing past the tips. It reads loudest at 46px and it is the least ambiguous silhouette that is still *a flower* — take C's standing ruff is more distinctive in black and reads as a sunflower at picker size. |
+| The avatar picker | **Fitted** | See below; this one was a finding, not a preference. |
+| The sleeping plants | **S2, tucked to the shoulders** | The bloom stays legible while it is covered, so a tucked bed is still a bed you can read — and the sleep lands on the plant, which is where the grammar says it goes. S3 (a quilt over the whole cell) loses the count the chip is pointing at. |
+| The board | **M1 — dark cold-frame timber, mid frozen-earth cells, snow on the rail** | docs/05's four tiers, unchanged. |
+| The empty bed | **No button** | Fall hides Collect All when there is nothing to collect; Winter hides the tuck when there is nothing to tuck. The chip teaches the rule either way. |
+| Falling snow | **Not this slice** | A layer costs its backing store whether it is drawn or not, and Winter already has the shimmer and the quilts. It is an addition, not a foundation. |
+| Holly's face shading | **Kept** | It is the Talking Flower's own construction restated, not a new treatment. |
+
+**The three things the spikes found that nobody had written down.**
+
+- **The avatar picker clips Holly's crown off entirely.** The picker draws a face at the Talking
+  Flower's scale inside a circular mask, and every point of Holly's crown is outside that circle —
+  so at 46px, in black, all four takes were four identical discs. Fitting the whole head inside
+  the disc costs 17% of her face and the eyes land near their floor. **Fitted wins**: a picker row
+  where the second character in the game is a dark circle beside the first one is a row that has
+  not identified her at all. The row is in the spike, both ways, so the trade is visible rather
+  than argued.
+- **A pale face cannot wear the Talking Flower's eyes.** Two passes failed before the third
+  worked, and both failures are worth keeping: a round ellipse under a brow line reads as
+  spectacles, and so does a pale almond inside a thick ink contour — on porcelain, a white sclera
+  ringed in ink *is* a lens. The house already had the right grammar and it is `critters.js`, not
+  `flora.js`: a creature's eye is a **solid ink shape with one white shine**. The Summer flower can
+  afford a sclera because her face is saturated yellow. Holly cannot.
+- **A crown drawn inside the petal ring does not exist.** It has to be drawn *after* the petals and
+  reach past them, with its bases hidden under the face the way a tiara's band is. The first pass
+  put it behind and it vanished at every size.
+
+**Winter's board runs Summer's polarity, not Fall's.** The world is snow, so the board is the
+**dark body** and the cells are the **mid body** inside it — the canonical arrangement in docs/05's
+tier table. The first pass inverted it (a mid frame with near-black cells) on the theory that white
+blooms need dark ground, and it cost both the ink bloom outline and the ink empty-marker, which
+simply disappeared. Two ramps are declared in docs/05 with their reasons: the frame
+`#3f4959 / #313947 / #262c37` lip `#191e26`, and the cell `#7d8798 / #68717f / #565e6b` lip
+`#414854`.
+
+**Holly's hot pink is the Summer flower's own pink.** `#ff5d95` is `gp-talker`'s bottom stop,
+already in the file. It adds a *use* of an existing colour rather than a hue, which is the standing
+rule — and the rivalry then says itself without a line of dialogue: the dark one is lined with the
+bright one's colour on the inside of her petals.
+
+**Rejected at this gate:** a tuck button and a Collect All in the same strip (they would fight for
+the same 132px clearance the band's two buttons force on Fall — one button whose *verb* is the
+bed's state says the ritual better anyway, Tuck → Tucked in → Collect all); gold on the tuck button
+(gold means *you can have this*, and a tuck pays nothing — it takes the drained paper family, which
+is what the game already uses for asleep); a pale-blue clock pill in the plant picker (it sits
+beside `.stat.gem` and a currency colour may not be borrowed for something that is not that
+currency — the clock takes plain cream, as Fall's does); cheeks on Holly (the Summer flower
+blushes; Holly does not — she wears a drawn snowflake on her brow instead, which is the ruling's
+own list of winter botany); and a four-point sparkle for that mark (a glint is a shader, and this
+character is explicitly not made of shaders).
+
+**One more, found by rendering rather than by reading:** a phone's top scenery band is almost
+entirely under the HUD, so two bare trees standing up into it landed behind the bed chip. They are
+a treeline along the horizon now. Fall's recorded lesson is that a season's scene has two visible
+bands; this is the same lesson one step further along — on a phone the *top* band is thinner than
+it looks in the file.
+
+---
+
+## 2026-09-01 (ruling) — The night shift is specified: the tuck-in, the snowfall, and a spec that was attacked before it was believed
+
+**The owner adopted the design desk's Winter recommendation in full** — the two-beat ritual (tuck
+the bed in at night, collect at first light), the whole-bed bonus grammar, six real winter
+bloomers outside the flower systems, and Holly's small introduction — and the spec went through
+two adversarial critics **before** entering the folder. Three blockers and thirteen highs were
+found and folded in; **[46-the-night-shift.md](46-the-night-shift.md)** is the corrected result,
+and slice C builds from it. What the pressure test changed, so the reasoning survives:
+
+- **The tuck's lifecycle was unspecified — the season's centre, not an edge.** Nothing said what
+  ends a tuck, whether planting into a standing tuck covers the plant, or how "ripened while
+  tucked" could even be known when Winter ripens with the app closed (no code runs at that
+  moment). Ruled: timestamps are the stored truth, `kept` derives from *ripen instant inside the
+  tuck window* whenever ripeness is first observed, first light is an event (the first
+  post-ripening collect ends the night), and **tucking after ripeness earns nothing** — the
+  fishing case, closed by construction and named in the test bill.
+- **The bonus was renamed twice by collision.** "First light" is a live card set; "dewfall" is a
+  card in it. The name is **the snowfall** — Fall has the windfall, Winter has the snowfall, one
+  grammar met twice, and the pair coexists the way windfall/Wonderfall already do.
+- **Two economy seams surfaced and are ruled, not discovered later.** A kept night could open
+  both Turn gates by itself at modest costs (and every extra Turn pays the unpriced blessing) —
+  now a measured guardrail on the cost ladder. And ripe Winter crossing the Turn into a fresh
+  purse is a bounded gold vault — **accepted as cosy planning**, sized as a tuning input, with
+  the Preserve's grammar as the ready answer if live play shows it distorting; doc 32's in-flight
+  auto-collect bullet is scoped to the main garden so no builder auto-eats a kept Camellia.
+- **The 8h draft entry broke the season's own law** (doc 33's 12–48h band; it also sat on Fall's
+  apple clock and would have dominated it). The floor is 12h, and Winter prices below Fall
+  per-hour at any shared clock — the tuck's convenience premium, paid in rate.
+- **Holly's intro would have spoken into a hidden node** — the meadow-signpost blocker reborn.
+  Split into two beats: the ceremony's gate card, then `hollyIntro` on first entry to her own
+  room, consumed only after it draws.
+- **A literal `fallHarvestAll` mirror was wrong** for Winter's mixed mornings (kept beside
+  unkept-ripe): the collect takes everything ripe and pays the snowfall on the kept subset only,
+  with the mixed bed a named test.
+- **The measurement's prerequisites are named as gates**: seed `year-sim`, extract the shared
+  play model (both already-ruled, unbuilt), add a Winter arm, run seeded and paired.
+
+**Rejected:** frost damage or any overnight loss (pre-rejected with Holly's ruling — restated
+because every critic instinctively reached for it); a wall-clock evening gate on the tuck (a
+time-free ritual punishes no time zone or shift); a Tally line and Stand orders for Winter at
+slice C (the quiet season stays quiet; slice D owns cross-season demand); auto-collecting Winter
+at the Turn (it would eat the morning the season exists for); and the names "first light" and
+"dewfall" (collisions, above).
+
+---
+
 ## 2026-09-01 (stages, built) — The owner ruled on the spike, and the garden grows in four stages
 
 **The gate closed the same day it opened.** The owner tuned the spike and ruled: **sprout until
@@ -24,6 +388,17 @@ construction**, because every stage rule that scales the head restates its trans
 who keeps it); `#14`'s keeper should re-verify and likely close it against this entry.
 `tools/sky-spike.html`'s hand-copied block and hardcoded `data-stage="2"/"3"` markup came along in
 the same commit, as recorded. `var(--bloom,1)` stays as the ripe rule's knob, still writer-less.
+
+**The Unity deliverable the pass was commissioned for shipped the same day:** all **76 per-stage
+renders** (19 species × 4 stages) in `art/exports/stages/`, written by `tools/export-icons.js`.
+The stated fix stays inside each file and is generated, not hand-copied: the exporter reads the
+growth-staging block out of `style.css` at run time, rewrites `.plot[data-stage=X]` to a
+`.stage-X` class on the exported root, and refuses to run if the block's anchors move — so the
+exports cannot drift from the shipped rules. The blunt no-`var()` self-containment test gave way
+to the real question (does every `var()` resolve inside the file — declared in-file or carrying a
+fallback), which also let `plant-rose.svg` bake full growth honestly now that the hidden stage
+groups ride in the markup. `docs/44-screens.md` and its gallery were regenerated — the
+summer-garden scene now photographs buds and seedlings, 28/28 state assertions green.
 
 **Proof, re-run after the switchover:** the ripe board diffs to **zero pixels** against the
 pre-pass baseline — the growing board now differs, which is the feature shipping.
@@ -85,6 +460,49 @@ zero new colours against `HEAD`'s distinct set.
 
 ---
 
+## 2026-09-01 (ruling) — Holly keeps Winter's nights, and every season will one day have a face
+
+**The owner ruled on Winter's hero flower: her name is Holly**, and she is the game's second
+character-grade flower — a punk-cute foil to the Summer flower, a dark character in a sweet world
+in the classic mascot-rival tradition. Grounded in real botany like everything here: **the winter
+rose, the flower that blooms in snow** — which makes her Winter's whole identity in one character,
+because Winter is the night shift and Holly is the one who keeps the garden while you sleep (and
+will insist she didn't do it for you).
+
+**The design brief's hard rules, recorded as rules rather than taste:**
+
+- **The silhouette test.** Filled in as a plain black shape, Holly must read as no one but
+  herself. No two-point dark silhouette over a pale face — her frost crown carries five points or
+  more; her forehead mark, if any, is drawn from winter botany (snowflake, berry, thorn), never a
+  skull; no tail. The character spike must include a black-silhouette row so this is judged by
+  eye, not argued.
+- **Her sass aims at the Summer flower, never at the player.** Doc 17's own tonal table ("flat
+  positivity reads as a system"; the one-unresolved-thread device) finally gets its thread: a
+  two-character rivalry, one swipe apart, each commenting from her own room.
+- **The Summer flower keeps the icon, the tutorial voice and the ceremony** — Holly is additive,
+  never a replacement. "Ice princess" survives as attitude, not title: no royalty vocabulary
+  enters the world.
+
+**Scope ruled: one foil first.** Holly ships with slice C and is judged with the playtest group
+before Fall or Spring get a character of their own. **And the ambition is on the record: the owner
+wants each season to have its own hero flower eventually, each with their own little story, the
+Summer flower carrying the biggest part** — because the game is to grow a larger story over time,
+milestones opening story beats the way the big cozy hits pace theirs. The story meta is
+deliberately NOT designed yet; it is a named future thread. Two observations parked with it: the
+Turn's season gates already ARE a chapter structure (a gate lifting is a story beat and a first
+meeting — no new system needed), and `state.decor` is bought, counted and never drawn in the world
+(doc 45's finding) — an empty socket a story-decoration meta would plug into. Fall borrowing
+Summer's flower today is part of the same eventual-cast question.
+
+**Rejected:** copying-adjacent design of any existing mascot — Holly is an original archetype-mate,
+and the archetype (mischief, contrast, dark-and-hot-pink attitude) is nobody's property while a
+silhouette is; four heroes built at once — the foil is a hypothesis with an exit, not a
+commitment; and **frost damage or any overnight-loss mechanic in Winter**, pre-rejected here so no
+builder ever proposes it — nothing is ever taken by a night (the fork in doc 39, and doc 40's
+PEGI note, both point the same way).
+
+---
+
 ## 2026-09-01 (ruling) — Growth stages are commissioned, and the bud holds until almost ready
 
 **The owner commissioned the Growth Stages pass**: every flower in the main garden gets four
@@ -117,7 +535,156 @@ harvest signal.
 proven one-line fix in the exact `style.css` stage block this pass rewrites. `#14` lands first in
 the fix round as queued; the stages prompt tells its builder to check whether it has landed before
 taking any before-screenshots, and to carry its rule — a restated SVG transform keeps
-`transform-origin: 0 0` — into every new stage rule.
+`transform-origin: 0 0` — into every new stage rule. *(Superseded the same afternoon: the owner
+ruled `#14` out of the fix round entirely — the stages pass owns that block, and its integration
+commit `db43231` retired the faulty rule with the rest of the numeric stages, gone by construction.
+`#14` is pruned to the punch list's graveyard, never separately fixed.)*
+
+---
+
+## 2026-09-01 (performance, third pass) — The handset answered, and it said the frame is all paint
+
+**The owner filmed the readout on an iPhone 16 Pro.** On a **clear sky, doing nothing**: 29 fps, a
+34 ms frame, **`js 0`** and **`rest 34`**, four frames in five over budget, a worst frame of 990 ms.
+Twelve particles on screen. Identical with a sheet open and closed.
+
+**That one screen settles three arguments at once.** The game logic is not the problem *on the
+device*, not just on a bench. The weather is not the problem, because this is a clear sky. And 34 ms
+is 2 x 16.7 — **iOS has stopped trying for 60 and is holding the page at 30**, which is what it does
+when a page cannot make the budget.
+
+The crash is a **white screen followed by a reload**: the renderer being killed and restarted, which
+is memory rather than a script error, and consistent with the layer census.
+
+### One more free layer, found by looking rather than measuring
+
+`.wonder-veil` was holding a full-window `overlay` blend **at all times** for an effect that runs
+twelve seconds now and then — the identical mistake the weather layers were making, in the file's
+oldest block, missed on the pass that fixed the others because that pass went looking under `.wx`.
+Gated: 266 MB to 241 MB, and pixel-identical because the element is at `opacity:0` the whole time
+the blend is now off.
+
+**The lesson is the search, not the layer.** "Which layers hold a blend they are not using" is a
+question about the whole stylesheet, and it was asked about one section.
+
+### Why the next move is a switch panel and not another fix
+
+**Nothing on a Mac reproduces this.** The same clear sky measures 2.3 ms here and 34 ms there — a
+factor of fifteen — so every candidate ranking a desktop can produce is a guess about which of a
+dozen full-screen layers iOS is actually choking on.
+
+So rather than guess, the pass ships **Developer tools → "Find the cost"**: one switch per suspect,
+each removing a layer, so the owner can turn one off and watch `rest` move on the only device where
+the number is real. Ten seconds a switch, ten switches, and the answer is measured instead of argued.
+Ordered by suspicion — weather layer, season tint, sky and clouds, particles — and ending with two
+blunt ones, **ALL blends** and **ALL masks**, which answer a different question: if either of those
+moves the number a long way and none of the specific ones do, the cost is the technique rather than
+any single layer, and that is a design conversation rather than a bug.
+
+They change how the game looks, deliberately. **A measuring tool is allowed to break the picture; a
+setting is not.** They live behind the dev sheet with every other cheat.
+
+### Rejected
+
+- **Guessing and fixing the most likely layer.** The season tint is the obvious candidate — a
+  full-window multiply that is always visible — but it is a designed effect that cannot be removed
+  without changing the look, and there is no evidence yet that it is the one. Fixing it blind would
+  spend the one thing this pass has been careful with all day, which is that nothing changes how a
+  sky looks.
+- **Reaching for a rewrite.** `js 0` is the whole reason not to. The simulation, the board and the
+  tap loop are free on the device; what is expensive is a specific rendering technique used about a
+  dozen times. That is a budget to bring down, not an engine to replace.
+
+---
+
+## 2026-09-01 (performance, second pass) — The crash is memory, not frame rate, and `opacity:0` does not put a layer down
+
+**The owner reported that the game CRASHES when you spam the flower, harvest and plant, and that
+10 fps is easy to reach.** The first performance pass had just finished measuring frame time and
+finding the game healthy, so the two reports had to be reconciled before anything was changed.
+
+### The game logic is not the problem, and that was worth proving
+
+A hundred harvest-and-replant cycles with two thousand taps, driven headlessly: **DOM nodes flat at
+~1,250, JS heap flat at 3 MB, no console errors, a steady 16.5 ms a frame.** Eight hundred taps
+with the proc rate forced created ~1,750 oscillators and ~1,850 gain nodes and the heap did not
+move. There is no leak in the game, in the particle pool, in the audio graph or in the DOM.
+
+**So the failure is not something that accumulates in JavaScript. It is something iOS runs out of.**
+
+### 343 MB of composited layers on an empty sky
+
+The instrument for this is not a frame timer. `tools/probe.js layers:3` walks Chrome's layer tree,
+resolves every layer back to the element that asked for it, and prices it at width x height x dpr²
+x 4 bytes. On a **clear** sky, doing nothing:
+
+**80 composited layers, 343 MB at DPR 3 — and 118 MB of that was held by `mask-image` alone,
+across fourteen layers, every one of them a weather layer that was invisible.**
+
+**`opacity:0` hides a layer. It does not release it.** A `mask-image` or a `mix-blend-mode` puts an
+element on its own composited layer and keeps a full-window backing store there for as long as it is
+in the tree, whether or not one pixel of it is ever drawn. Eleven of those hung over a clear sky,
+which is seventy percent of all slots. That is invisible to every frame-rate measurement ever taken
+on this game, because on a desktop it costs nothing — and it is exactly the budget iOS Safari kills a
+tab for exceeding.
+
+**It fits every symptom the owner reported**, which no frame-time explanation did: it crashes rather
+than stutters, it gets worse the longer a session runs and the more the sky has cycled, and it does
+not reproduce on a desk.
+
+Dropping the mask and the blend on each layer whose sky is not standing: **80 layers to 59, 343 MB
+to 266 MB, and the mask line from 131.6 MB to 17.4 MB.** Every sky is pixel-identical.
+
+### Why the mask and the blend, and not `display:none`
+
+`display:none` releases more, and it would have been wrong. **You cannot transition out of
+`display:none`** — a layer that appears in the same frame its opacity is told to rise has nothing to
+rise from, so every fade-in in the Sky Pass would have become a pop. Dropping only the mask and the
+blend leaves the element in the tree with its opacity transition intact, and while it is off it sits
+at `opacity:0`, where a mask and a blend mode have nothing to change. Verified rather than assumed:
+sampled the wash's computed opacity every 250 ms through a rain arrival and watched it climb
+0.006 → 0.224 with the mask present from the first sample.
+
+`.wx-ground` is deliberately left alone. The wet ground dries for thirty seconds *after* the sky has
+gone back to clear — that trace is the point of it, so it keeps its layer and earns it.
+
+### The pass's own veil fix was the biggest single layer in the game
+
+Wonderfall came to **404 MB**, and 90 MB of it was one element: the `.wx-veil::before` this pass had
+introduced that morning, eight tiles wide so its slide could wrap seamlessly. **A fix for one budget
+that is a liability in another**, and it took a layer census to see it — the frame timer had called
+the same change a clean win.
+
+It stayed, because measuring it three ways said it was worth keeping: the slide holds a **steady
+16.67 ms** where the repainting form runs 19.6–21.1 ms and drops about one frame in seven. But it is
+now **five tiles wide and not one more** — the minimum that still covers the window at the far end of
+the travel, which took Wonderfall from 404 MB to 363 MB.
+
+**The arithmetic bit twice in one day.** `background-size` percentages resolve against the element's
+own box, so narrowing the child from eight tiles to five changes the tile fraction from 50% to 80%,
+and getting it wrong makes a tile the wrong size — a quarter of the screen different, and completely
+invisible in a diff of the CSS. Caught by the pixel diff both times. **Neither error was findable by
+reading.**
+
+### Rejected
+
+- **`display:none` on the inactive layers.** Frees more, breaks every fade-in. Above.
+- **`contain:paint` on `.wx-veil` to let the browser clip the oversized child.** Measured: no
+  change at all, 399.7 MB before and after.
+- **Reverting the veil to `background-position` to reclaim its 56 MB.** Tempting once memory turned
+  out to be the binding constraint, and rejected on the measurement: it is the difference between a
+  steady 60 and a sky that drops a seventh of its frames, and 56 MB is now a fifth of what it was.
+- **Blaming the audio graph.** `tone()` and `noise()` never disconnect their gain nodes, which looks
+  exactly like the classic iOS Web Audio leak. Counted it: 1,750 oscillators over 800 taps, heap
+  flat throughout. Chrome collects them. Recorded as *unproven on Safari* rather than dismissed.
+
+### What is still unknown, and it is the same thing as before
+
+**Whether 266 MB is over or under an iPhone 16's limit.** These are Chrome's layers, priced by hand,
+on a machine with no such ceiling — the number is a budget, not a verdict, and Safari's layerisation
+is its own. What can be said is that the direction is right and the size is not small. The remaining
+309 MB is mostly layers with no obvious cause, which is the next thread to pull if the handset still
+crashes after this.
 
 ---
 
@@ -1964,6 +2531,21 @@ measured, and doc 37's promise that caps are "all remote-tunable" has nothing be
 every save after seven days without interaction unless the player installed the game to their Home Screen**,
 which is live right now for the friend playtest group; it is in [11-known-issues.md](11-known-issues.md) with
 the two documentation contradictions the run also hit.
+
+**Added later the same day — the TAPCLAP case, from an owner question.** The owner asked what a Cyprus HTML5
+studio with high CrazyGames play counts might be earning. The answer turned out to be worth writing down,
+because it replaces the weakest evidence in doc 38 with the strongest: **~80 million lifetime Play installs
+across seven apps, 62 million on one game — supporting about thirty people, down from "more than 70" in
+2020.** Their whole portfolio has ~15,000 lifetime US App Store ratings, so the audience is Russia/CIS and
+emerging markets at emerging-market rates. No public revenue figure is reliable (Sensor Tower's per-country
+pages show the same game at $20K/month in one place and a $43 peak in another), so the estimate — **roughly
+$2-4M a year, trending down** — is built from headcount, which for a self-funded studio is the honest proxy.
+**Where doc 38 previously leaned on Terrarium's unverifiable four-year-old "$9K/month" to argue reach without
+revenue, it now leans on this.** It also supports doc 39's web-funnel ruling from the strongest possible
+source: TAPCLAP's CrazyGames pages link out to *their own* store listings rather than a CrazyGames-published
+bundle — a studio that has run this play for a decade treats the portal as a shop window and takes the money
+on mobile. Full entry, with the per-install comparison against The Cozy Florist and Rusty's Retirement, in
+[38-market-refresh.md](38-market-refresh.md).
 
 ---
 
@@ -7347,7 +7929,10 @@ second tap to collect would make the Almanac feel like a second quest strip.
 
 **Rejected: mystery names / true silhouettes.** The seed picker already shows every bloom with a
 level gate. Hiding the name only in the Almanac would be a second secret for no pacing gain.
-Greyscale plus "Not yet grown" is enough to read as a hole.
+Greyscale plus "Not yet grown" is enough to read as a hole. *(Superseded 2026-09-02: both premises
+are retired — the level gates died with the Garden Year, and the seed-curtain ruling hides the deep
+ladder in the SAME silhouette grammar on both surfaces at once, so there is no second-secret
+asymmetry. See the 2026-09-02 curtain-and-drip entry at the top.)*
 
 **Backfill pays catch-up.** Remaining `flowers` keys seed `discovered` on load, then any
 already-reached unclaimed rung pays. That is generous (inventory undercounts true lifetime

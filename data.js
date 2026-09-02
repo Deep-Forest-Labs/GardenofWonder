@@ -500,6 +500,36 @@ const DATA = {
     ]
   },
 
+  /* WINTER — the night shift. Opens at Turn 3 (`year.winterTurn`).
+
+     A season is a speed and a rule. Winter's speed is half a day to two days;
+     Winter's rule is that the night pays extra when the garden was kept. Tuck
+     the bed in, and what ripens under the quilt wears the snowfall.
+
+     Every number here is a knob and every one of them is PROVISIONAL — typed
+     from the spec (46-the-night-shift.md) verbatim, measured before it is
+     called final. `yield` is `cost * 1.4`, the same law every seed and every
+     Fall crop lives under.
+
+     THE CLOCK FLOOR IS 12 HOURS, which is doc 33's own band and not a taste:
+     "plant at dinner, ready at breakfast" has to still hold at the bottom
+     rung, and an entry any shorter sits on Fall's apple clock and dominates
+     it. Winter prices BELOW Fall per hour at any clock the two seasons share,
+     because the tuck's convenience is paid for in rate. At these values they
+     share none — Fall's longest ordinary clock is the apple at 8h. */
+  winter: {
+    plots: 8,
+    snowfall: 0.5,
+    plants: [
+      { id: 'snowdrop',   name: 'Snowdrop',       cost: 2500,   grow: 43200,  yield: 3500 },
+      { id: 'jasmine',    name: 'Winter Jasmine', cost: 6000,   grow: 57600,  yield: 8400 },
+      { id: 'cyclamen',   name: 'Cyclamen',       cost: 14000,  grow: 72000,  yield: 19600 },
+      { id: 'paperwhite', name: 'Paperwhite',     cost: 30000,  grow: 86400,  yield: 42000 },
+      { id: 'hazel',      name: 'Witch Hazel',    cost: 70000,  grow: 129600, yield: 98000 },
+      { id: 'camellia',   name: 'Camellia',       cost: 160000, grow: 172800, yield: 224000 }
+    ]
+  },
+
   levelCoinGrant: 20,
   harvestRepEvery: 10,
   harvestRepGrant: 1,
@@ -646,7 +676,9 @@ const DATA = {
     {
       date: '2026-09-01',
       lines: [
-        'Flowers grow up properly now — a sprout, then a stem, then a closed bud in the flower’s own colours, opening just before it’s ready to pick.'
+        'Flowers grow up properly now — a sprout, then a stem, then a closed bud in the flower’s own colours, opening just before it’s ready to pick.',
+        'Winter opens at Turn 3: tuck the bed in at night, and what opens under the quilt pays extra at first light.',
+        'Meet Holly, the winter rose. She keeps the garden while you sleep, and she will insist she didn’t do it for you.'
       ]
     },
     {
@@ -1198,7 +1230,46 @@ const FLOWER_LINES = {
   legend: ['A LEGENDARY bloom!', 'I have never seen such petals!', 'Legendary! Frame it!'],
   idle: ['Psst... the plots are lonely.', 'Try planting something new.', 'Tap me if you get bored.', 'Nice weather for growing.'],
   broke: ['Save up a few coins first!', 'Not enough in the pouch.', 'Tap me for pocket change!'],
-  unlock: ['New ground to grow on!', 'More room for flowers!', 'Ooh, fresh soil!'],
+
+  /* HOLLY — Winter's hero, and the game's second voice. Deadpan, superior,
+     secretly devoted. FOUR BUCKETS, small on purpose: weather chatter stays
+     the Summer flower's job and the rule of the season lives on the chip, so
+     none of these is ever load-bearing.
+
+     HER SASS AIMS AT THE SUMMER FLOWER AND NEVER AT THE PLAYER — the 2026-09-01
+     character ruling, and it is the whole reason a second voice exists: doc 17's
+     tonal table says flat positivity reads as a system, and a two-character
+     rivalry one swipe apart is the thread that fixes it. "The yellow one" is
+     the rivalry in three words and needs no lore to land. No royalty
+     vocabulary: "ice princess" survives as attitude, not as a title.
+
+     `hollyIntro` is a SCRIPTED RUN, not a random pick — ui-winter.js walks it
+     in order and consumes the one-shot only after the last line has drawn. */
+  hollyIntro: [
+    'Oh. You\u2019re here.',
+    'It\u2019s fine. I was awake anyway.',
+    'Tuck the bed in when you go.',
+    'Don\u2019t tell the yellow one I helped.'
+  ],
+  hollyTuck: [
+    'Goodnight, then.',
+    'I\u2019ll watch them. Obviously.',
+    'Go on. They\u2019re asleep.',
+    'Some of us don\u2019t get a night off.'
+  ],
+  hollyMorning: [
+    'They came up under the quilt.',
+    'They did the work. I supervised.',
+    'Still here. Still cold. Still better.',
+    'They managed without an audience.'
+  ],
+  hollyIdle: [
+    'It\u2019s not cold. He is just soft.',
+    'He gets a tutorial. I get a season.',
+    'Nothing is happening. That is winter.',
+    'Snow is weather with better manners.',
+    'He would not last a night out here.'
+  ],
   rain: ['Rain! The garden loves this.', 'Mmm, petrichor.', 'Drink up, everyone.'],
   storm: ['Thunder! Hold onto your petals.', 'Ooh, that one was close.', 'What a sky.'],
   aurora: ['Look up — the sky has colours!', 'I have only seen this twice.', 'The whole garden is glowing.'],

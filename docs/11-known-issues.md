@@ -25,12 +25,23 @@ without one; everything needed is in place if the ruling changes. Note the trap 
 `weatherSlotRemaining()` measures the **slot**, and a called or held sky outlasts its slot, so a
 chip that trusted it would count to zero and then keep going.
 
-**Fall's flower cannot speak.** `UI.say()` writes into `#speech`, which lives inside the garden's
-flower cell and is hidden by `.in-fall .garden-frame{display:none}` — so the `windfall` beat's
-`UI.say('windfall', true)` in `ui-events.js` has always gone into a hidden node when it fires in
-Fall, which is the only place it can fire. Collect All does not call `say()` and uses a toast
-instead. The fix is either a speech node of Fall's own (it cannot reuse the id) or moving the
-bubble out of the flower cell; neither belongs in a fix round.
+**Fixed 2026-09-01 (slice C) — "Fall's flower cannot speak" was two bugs, not one.** The recorded
+half was the node: `#speech` lives inside the garden's flower cell and four `display:none` rules
+delete that subtree. `UI.bindFlower()` now MOVES the one `#speech` node into whichever hero's cell
+is on screen, which keeps the id — `tools/capture-screens.js` and `tools/stage-parity.js` both
+address it by name — and keeps one `speechEl` for the cooldown to reason about. The half nobody had
+written down: `sayText()` refused on `!el.coach.hidden`, and `.in-fall .coach:not(.season)` hides
+the coach in CSS while leaving `hidden` false, so every line in a season room was refused before it
+reached the node. It asks `offsetParent !== null` now. Fall's `windfall` line has drawn on screen
+for the first time since Fall shipped.
+
+**Fall's bed chip double-spaces around its bold words.** `.fl-chip` is
+`display:flex; gap:7px`, and a flex gap applies between EVERY child — so
+`<b>5 / 8</b> planted` renders as "5 / 8  planted", with seven pixels leaking into
+the sentence wherever the copy bolds a number. Found 2026-09-01 while building Winter's chip, which
+had inherited the same shape; `.wi-chip` takes `gap:0` with the margin on the icon instead. Fall's
+is one line of CSS away and was deliberately not changed in slice C, because Fall is not that
+slice — it is a two-minute fix for the next round.
 
 **The gem skip chip still overflows its plot in landscape.** Narrower than it was now the wait is
 gone, still a 34px chip on a 31px tile. Landscape is not a supported orientation. See the entry
@@ -299,11 +310,22 @@ flips the result back.
 **Ruled 2026-08-30: seed it and run it paired**, rather than moderating the multipliers. Moderating
 would also have flipped the verdict and would have undone the ruling that raised them. Seeding is the
 load-bearing half — the same player can then be run on the same dice against two economies, so the
-difference is the change rather than the weather. It is the job *before* the Preserve, because the
-Preserve is the first change worth a real before-and-after. Note also that
-`tools/order-gold.js` copied `tools/year-sim.js`'s play model verbatim and the pantry probe made a
-third copy: **three copies of the casual player exist**, and pulling one `tools/play-model.js` out of
-them is part of the same job.
+difference is the change rather than the weather.
+
+**DONE 2026-09-01 (slice C).** `tools/play-model.js` exists and both tools run on it; `year-sim.js`
+is seeded on a fixed epoch and its output is byte-identical run to run. There were **two** copies of
+the casual player rather than three — the pantry probe was a throwaway and is gone. The extraction's
+acceptance test was `order-gold.js`'s full report coming back **byte-identical**, and it caught a
+divergence nobody had listed: `results.turns` is an array of records in one tool and a counter in the
+other, so there are five hooks and not four.
+
+**And seeding immediately paid for itself twice.** Five runs of the UNSEEDED tool on unmodified code
+returned FAIL, FAIL, FAIL, OK, FAIL, so bill 17's exit code had been reporting noise. And the first
+seeded Winter arm failed bill 17 — which turned out to be the MODEL rather than the economy: a
+`playWinter()` that refilled every plot on every eight-second check parked the casual player's whole
+wallet in the slowest season in the game, for an 8% loss. Modelled as the ritual (collect when you
+look, sow and tuck once on the way out) it passes both ways. **A model that does not represent a
+person measures nobody**, and that is the general form of it.
 
 **The spread INSIDE a tier is far wider than the spread between tiers, and no multiplier can close
 it.** At the ruled values a tier-4 board pays anywhere from 4 seconds to six hours of the player's
@@ -478,15 +500,21 @@ swapped in phase 3.8: the meadow is the swipe **down**, the Hollow the swipe **u
 
 **What is still open from phase 3, unchanged:**
 
-1. **Winter and Spring have gates but no gardens** (slices C and E). Their gate reads *"Opens at
-   Turn N"* while the turn is the binding gate and *"Still growing in"* once it has passed, so it
-   never tells a Turn-5 player that Winter opens at Turn 3.
+1. **Spring has a gate but no garden** (slice E). Its gate reads *"Opens at Turn N"* while the turn
+   is the binding gate and *"Still growing in"* once it has passed, so it never tells a Turn-8
+   player that Spring opens at Turn 6. *(Winter left this list on 2026-09-01 — slice C built it.
+   The `season-gate-winter` screenshot went with it: the only locked season left to photograph is
+   Spring's, and `tools/capture-screens.js` shoots that one now.)*
 2. **Collecting a full Fall bed is eight taps.** `fallHarvest(idx)` is per plot, so the bed's big
    moment arrives as eight separate toasts. A collect-all is the single biggest difference between
    Fall feeling like an appointment and Fall feeling like admin, and it needs either a new
    affordance or a change to how the engine is called.
-3. **Fall is not in the welcome-back report.** `reconcile()` walks `state.grid` only, so a Fall bed
-   that ripened while the app was shut gets no line in the away sheet.
+3. **Fall is not in the welcome-back report.** `reconcile()` walks `state.grid` and, since
+   2026-09-01, `state.winter.grid` — so a Fall bed that ripened while the app was shut still gets no
+   line in the away sheet. **Winter's arrival makes this louder rather than quieter**: two of the
+   three gardens now report an overnight and the middle one does not. Slice C deliberately did not
+   widen it — Fall is not that slice, and the honest version is a `fallRipe` count beside Winter's
+   in the same payload, which is a small job for whoever touches Fall next.
 4. **Fall has no season tint of its own.** `--season-tint` ripens *Summer* toward autumn; Fall's
    scene is already autumn and is not tinted. Whether Fall should have its own clock is a phase-4
    question.
@@ -775,6 +803,89 @@ together or not at all. Deliberately not touched here: the ruling was about the 
 above are recomputed rather than quoted, and a sim-test pins the 636,378 figure.
 
 ## Performance
+
+### The game crashes and drops to ~10 fps under heavy play — owner-reported 2026-09-01, part-answered
+
+**The likely cause is composited-layer MEMORY, not frame time, and the first fix is in.** Reasoning
+in the 2026-09-01 (second pass) entry in [10-decision-log.md](10-decision-log.md).
+
+**What was ruled out, with numbers.** A hundred harvest-and-replant cycles with two thousand taps
+leave DOM nodes flat at ~1,250, the JS heap flat at 3 MB, no console errors and a steady 16.5 ms a
+frame. Eight hundred taps created ~1,750 oscillators and ~1,850 gain nodes with no heap growth.
+**There is no leak in the game logic, the particle pool, the DOM or the audio graph** — at least not
+one Chrome can be made to show. So the failure is not something that accumulates in JavaScript.
+
+**What was found.** `node tools/probe.js layers:3` prices the compositor's backing stores. On a
+**clear** sky, doing nothing: **80 composited layers, 343 MB at DPR 3**, of which 118 MB was held by
+`mask-image` on fourteen layers that were all invisible. `opacity:0` hides a layer; it does not
+release it. Dropping the mask and the blend on every sky layer that is not standing takes that to
+**59 layers and 266 MB**, with every sky pixel-identical. Wonderfall came to 404 MB and is now 363 MB.
+
+**Why this is a better fit for the report than anything in the frame timings**: it crashes rather
+than stutters, it worsens the longer a session runs and the more the sky has cycled, and it does not
+reproduce on a desktop — which is where every other measurement said the game was healthy.
+
+**What is NOT known.** Whether 266 MB is over or under an iPhone 16's ceiling. These are Chrome's
+layers priced by hand on a machine with no such limit; Safari layerises differently and publishes no
+number. **The remaining 266 MB is mostly layers with no obvious cause, and that is the next thread
+to pull.** If the handset still crashes after this change, that is where to look — and the fastest
+way to know is the Frame rate readout plus whether the crash is a reload, a freeze or a white screen.
+
+### THE DEVICE NUMBERS ARE IN — 29 fps on a CLEAR sky, and the frame is all paint (2026-09-01)
+
+**The owner recorded the readout on an iPhone 16 Pro.** This is the measurement the whole pass was
+built to get, and it is unambiguous:
+
+```
+fps 29.4  int 34  hz 60
+p50 34 p95 54 max 125          ... later in the clip: p95 145 max 990
+js   0 / 2   n 243
+rest 34 / 54   >1.5x 197 >2.5x 47
+clear/idle night0 sun0
+dpr 2 cv 804x1624 wx 0 fx 12
+```
+
+Read it line by line, because every line rules something out:
+
+- **`clear/idle`** — this is a CLEAR sky doing nothing. Not weather. The standing cost.
+- **`js 0 / 2`** — our JavaScript costs nothing. **The game logic is exonerated on the device**, not
+  just on the bench.
+- **`rest 34`** — the entire frame is paint, blend and composite.
+- **`fps 29.4`, `int 34`** — that is 2 x 16.7. **iOS has given up on 60 and is holding the page at
+  30**, which is what it does when a page cannot make the budget.
+- **`>1.5x 197` of `n 243`** — four frames in five miss.
+- **`max 990`** — a frame took a full second.
+- **`fx 12`, `wx 0`** — twelve particles on screen. It is not the particles.
+
+The numbers are identical with a sheet open and closed, so the seed picker's backdrop blur is not
+it either.
+
+**The crash is a white screen followed by a reload**, which is the renderer process being killed and
+restarted — the memory signature, not a script error. It is consistent with the layer budget above.
+
+**What has been done since:** the weather layers give up their masks and blends when their sky is
+not standing (343 MB to 266 MB), and the Wonder Effect's veil does the same (266 MB to 241 MB) — it
+was holding a full-window `overlay` blend at all times for an effect that runs twelve seconds now and
+then. Neither changes a pixel.
+
+**What has NOT been established: which layer costs the 34 ms.** No desktop reproduces it — the same
+clear sky measures 2.3 ms here. So the next measurement has to happen on the handset, and there is
+now a tool for it: **Developer tools → "Find the cost"**, a row of switches that each remove one
+layer. Turn one off, watch `rest` for ten seconds, turn it back on. Whichever one moves the number is
+the answer. They change how the game looks on purpose; they are a measuring tool, not settings.
+
+Try them in this order: **Weather layer, Season tint, Sky & clouds, Particles**, then the blunt ones —
+**ALL blends** and **ALL masks**. If one of the blunt two moves the number a long way and none of the
+specific ones do, the answer is the technique rather than any single layer, and that is a design
+conversation rather than a bug.
+
+**Still wanted from the owner:** a video of the crash. Safari's "A problem repeatedly occurred" is a
+memory kill and confirms the above; a freeze with the page intact is something else entirely; and a
+white screen is a third thing. The three have different fixes and the symptom is the cheapest way to
+tell them apart.
+
+*Where:* the `:not()` gate block after `.wx` in `style.css`, and `tools/probe.js`'s `layers:` step.
+
 
 ### The Sky Pass dips frame rate on an iPhone 16 — measured 2026-09-01, and it needs the owner's eyes
 

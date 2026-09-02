@@ -295,6 +295,28 @@ button:focus-visible{
 }
 
 /* =========================================================
+   FINDING THE COST — development only, never a player's screen
+   =========================================================
+   These DO change the look, and that is the point. No desktop reproduces what iOS
+   charges for a full-screen blend, so the only way to find out which layer is costing
+   the frame is to switch each one off ON THE HANDSET and watch the readout move. One
+   class per suspect, applied from the dev sheet, removed the same way. Nothing here is
+   reachable without opening Developer tools. */
+#game.cost-tint .season-tint{display:none}
+#game.cost-vignette .vignette{display:none}
+#game.cost-wx .wx,
+#game.cost-wx .wx-flash{display:none}
+#game.cost-canvas .fx-canvas{display:none}
+#game.cost-scenery :is(.clouds-far,.clouds-near,.stars,.celestial){animation:none;display:none}
+#game.cost-critters .critter{display:none}
+#game.cost-flower .talker{display:none}
+/* The blunt ones. If either of these moves the number a long way, the answer is the
+   technique rather than any one layer. */
+#game.cost-blends *{mix-blend-mode:normal !important}
+#game.cost-masks *{-webkit-mask-image:none !important;mask-image:none !important}
+#game.cost-anims *{animation:none !important}
+
+/* =========================================================
    WONDER EFFECT
    ========================================================= */
 .wonder-veil{
@@ -304,6 +326,10 @@ button:focus-visible{
   mix-blend-mode:overlay;
   transition:opacity .6s ease;
 }
+/* Same rule as the weather layers: `opacity:0` hides this, it does not put it down. A
+   full-window `overlay` blend is held — and re-blended against everything under it —
+   for the whole game, for an effect that runs for twelve seconds now and then. */
+#game:not(.wonder) .wonder-veil{mix-blend-mode:normal}
 .wonder .wonder-veil{opacity:.62;animation:wonderShift 5s linear infinite}
 @keyframes wonderShift{from{background-position:0% 50%}to{background-position:400% 50%}}
 .wonder .scenery{animation:wonderWarp 7s ease-in-out infinite}
@@ -4643,20 +4669,24 @@ button:focus-visible{
   font-size:12.5px;font-weight:800;line-height:1;
 }
 .fl-chip svg{width:18px;height:18px;flex:none}
-/* THE RAIL STANDS DOWN IN FALL ON A SHORT SCREEN — and it keeps its box while it
-   does, which is the whole trick. Both boards are now the same square in the
-   same place, so on a 667-tall phone the bed chip's row and the status rail's
-   row are the same 48px of band and there is no arrangement in which both fit.
-   `visibility` rather than `display`, because `display:none` would give the row
-   back to `.stage` in Fall only — and a taller stage in one season is exactly
-   the misalignment this round exists to remove.
+/* TWO RULES THAT LOOK LIKE ONE, and they answer different questions.
 
-   The rail loses the tie-break because a booster and the Wonder Effect act on
-   the GARDEN: there is nothing in Fall for them to do and nothing there to tap,
-   while the chip is the whole of Fall's one rule. Swipe back and it is there.
-   Above 700px there is room for both and neither moves. */
+   The owner's #11 ruling — a power-up doing nothing in this room should not be
+   shown in this room — is a JS filter in `renderRail()` since 2026-09-01. It
+   removes the booster and Wonder chips in Fall and Winter and leaves the
+   weather chip, because weather is the world's and the sky is overhead in
+   every season.
+
+   The rule below is about SPACE, not meaning, and it was very nearly deleted
+   as a leftover of the first: on a 667-tall phone the bed chip's row and the
+   status rail's row are the same 48px of band, and there is no arrangement in
+   which both fit. `visibility` rather than `display`, because `display:none`
+   would give the row back to `.stage` in a season only — and a taller stage in
+   one season is exactly the board misalignment the two rooms share a
+   `UI.boardSide()` to avoid. Winter joined it the day Winter shipped: it has
+   the same chip in the same place and it collided the same way. */
 @media (max-height:700px){
-  .in-fall .rail{visibility:hidden}
+  .in-fall .rail,.in-winter .rail{visibility:hidden}
 }
 .fl-chip.close{background:linear-gradient(180deg,#fff6c2,#ffe066)}
 /* The pulse lives on a pseudo-element, never on the chip: affordPulse writes
@@ -4704,6 +4734,358 @@ button:focus-visible{
   content:'';position:absolute;inset:-6px;border-radius:999px;
   background:rgba(255,201,60,.35);z-index:-1;
   animation:affordPulse 1.4s ease-in-out infinite;
+}
+
+/* =========================================================
+   WINTER — the night shift
+
+   Winter is NOT a place layer either. Same room, different board, and nothing
+   here re-states the 560px column.
+
+   THE MATERIAL, and why it is not Fall's (docs/05 check 5). The world here is
+   SNOW, so both of the board's tiers have to be darker than the world — the
+   opposite polarity to Fall's pale trug on olive ground, and the SAME polarity
+   as Summer's dark planter on a bright lawn. The frame is the dark body and
+   the cells are the mid body inside it, which is docs/05's tier table
+   unchanged. A first pass inverted it (a mid frame, near-black cells) on the
+   theory that white blooms want dark ground, and it cost the ink bloom outline
+   and the ink empty-marker, both of which simply disappeared.
+
+   Two ramps, declared in 05-art-direction.md with their reasons:
+     frame  #3f4959 / #313947 / #262c37, lip #191e26   — cold timber
+     cell   #7d8798 / #68717f / #565e6b, lip #414854   — frozen earth
+   ========================================================= */
+
+.winter-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.winter-layer[hidden]{display:none}
+.winter-scene-host{position:absolute;inset:0;overflow:hidden}
+.winter-scene{width:100%;height:100%;display:block}
+
+.winter-frame{display:none;width:100%;height:100%;place-items:center;min-height:0;min-width:0}
+.in-winter .winter-frame{display:grid}
+.in-winter .garden-frame{display:none}
+/* The creatures live in Summer. Their yard's reserved height goes back to the
+   board, exactly as it does in Fall. */
+.in-winter .critter-yard{display:none}
+/* Every room that can be up has to be named here, or `refreshCoach()` measures
+   a hidden node, gets a 0x0 rect and parks the bubble over the wallets. The
+   one that teaches the way back OUT stays, because it points at a season tab,
+   which is a real visible node in this room. */
+.in-winter .coach:not(.season){display:none}
+/* And the weather tooltip is a `.coach`, so it is covered by the line above —
+   but it is worth naming, because it is the one that would paint over the snow
+   a whole second after a swipe. */
+.in-winter #wxTip{display:none}
+
+.wi-wrap{position:relative;display:grid;place-items:center}
+
+.wi-board{
+  --gap:clamp(6px, 2.2vw, 13px);
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:var(--gap);
+  padding:calc(var(--gap) * .85);
+  border:4px solid var(--ink);
+  border-radius:26px;
+  /* Planed timber, one grain direction. Two crossed grains read as graph
+     paper, which the spike caught before this shipped. */
+  background:
+    repeating-linear-gradient(94deg, rgba(255,255,255,.09) 0 3px, transparent 3px 15px),
+    linear-gradient(180deg,#3f4959 0%, #313947 44%, #262c37 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255,255,255,.22),
+    inset 0 -9px 0 rgba(0,0,0,.24),
+    0 9px 0 #191e26,
+    0 18px 26px rgba(44,26,16,.32);
+}
+/* Snow lying along the frame's top rail — the season ON the object rather than
+   only behind it. It sits on the board, so it is not a lip and it is opaque. */
+.wi-board::before{
+  content:'';position:absolute;left:-2px;right:-2px;top:-9px;height:15px;
+  border-radius:12px 12px 40% 40% / 12px 12px 9px 9px;
+  background:linear-gradient(180deg,#ffffff,#eaf4fb);
+  border:3px solid var(--ink);border-bottom:0;pointer-events:none;
+}
+/* Armed restates the WHOLE stack. A state modifier that adds a rim and forgets
+   the lip deletes the lip in the one state everybody is looking at. */
+.wi-board.armed{
+  box-shadow:
+    inset 0 5px 0 rgba(255,255,255,.22),
+    inset 0 -9px 0 rgba(0,0,0,.24),
+    0 9px 0 #191e26,
+    0 18px 26px rgba(44,26,16,.32),
+    0 0 0 4px var(--coin),
+    0 0 30px 10px rgba(255,201,60,.42);
+}
+
+.wi-plot{
+  position:relative;
+  border-radius:var(--r-md);
+  border:3px solid var(--ink);
+  background:linear-gradient(180deg,#7d8798 0%, #68717f 72%, #565e6b 100%);
+  box-shadow:0 4px 0 #414854, 0 8px 14px rgba(44,26,16,.24);
+  display:block;overflow:visible;isolation:isolate;padding:0;
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.wi-plot:active{transform:translateY(3px);box-shadow:0 1px 0 #414854, 0 4px 8px rgba(44,26,16,.22)}
+/* The lit top edge and the shaded bottom ride an OVERLAY: an inset box-shadow
+   paints under an element's content, and the cell has an opaque floor. */
+.wi-plot::after{
+  content:'';position:absolute;inset:0;border-radius:15px;pointer-events:none;z-index:6;
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.13), inset 0 -7px 0 rgba(0,0,0,.2);
+}
+.wi-floor{position:absolute;inset:0;border-radius:15px;overflow:hidden;line-height:0}
+.wi-floor svg{width:100%;height:100%;display:block}
+.wi-slot{position:absolute;inset:0;display:grid;place-items:center;z-index:2;line-height:0}
+.wi-slot svg{width:88%;height:88%;overflow:visible}
+/* SUMMER'S marker size, not Fall's. Punch list #12 is open on Fall's being 1.5x
+   Summer's, and this season is not going to add a third size to the set. */
+.wi-empty{position:absolute;inset:0;display:none;place-items:center;z-index:2;opacity:.62}
+.wi-empty svg{width:30%;height:30%;max-width:44px}
+.wi-plot[data-state="empty"] .wi-empty{display:grid}
+.wi-plot[data-state="empty"]{filter:saturate(.85)}
+
+/* Ready. The same "!" the garden and Fall use, so the state is learned once. */
+.wi-ready{
+  position:absolute;top:-9px;right:-6px;z-index:8;display:none;place-items:center;
+  width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);
+  background:linear-gradient(180deg,#ffe98a,var(--coin));
+  box-shadow:0 2px 0 var(--ink-2);font-size:13px;font-weight:800;line-height:1;
+  animation:readyBob 1.6s ease-in-out infinite;
+}
+.wi-plot[data-state="ready"] .wi-ready{display:grid}
+.wi-plot[data-state="ready"]{box-shadow:0 4px 0 #414854, 0 8px 14px rgba(44,26,16,.24), 0 0 0 3px var(--coin)}
+
+.wi-wait{
+  position:absolute;left:50%;bottom:15px;transform:translateX(-50%);z-index:7;
+  padding:2px 7px;border:2px solid var(--ink);border-radius:999px;
+  background:linear-gradient(180deg,#fffdf7,var(--paper-2));
+  box-shadow:0 2px 0 var(--ink-2);
+  font-size:10.5px;font-weight:800;line-height:1;white-space:nowrap;
+}
+.wi-wait[hidden]{display:none}
+.wi-bar{
+  position:absolute;left:12%;right:12%;bottom:5px;height:7px;border-radius:999px;z-index:7;
+  /* The garden's dark track and the garden's green fill, both restated. At 0%
+     a cream well draws a bright line across the plant (Fall's own note), and
+     green means GROWING in every room — a frost-blue bar would be a second
+     meaning for an object the player has already learned. */
+  border:2px solid var(--ink);background:rgba(35,20,10,.5);overflow:hidden;display:none;
+}
+.wi-plot[data-state="grow"] .wi-bar{display:block}
+.wi-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#8ce99a,#51cf66)}
+
+.wi-flower-cell{display:grid;place-items:center;position:relative;overflow:visible}
+
+/* ---------- THE KEPT MARK ----------
+   A frost rim, and it is a BASE STYLE rather than an animation. Where a state
+   animates, reduced motion needs a STATIC SUBSTITUTE and not a shorter
+   duration — the Turn button's ready ring was a breathing gold halo and
+   nothing else, and a player with the preference on had no ready signal at all
+   for weeks. The rim IS the state; the travelling glint is a flourish on it. */
+.wi-plot.kept{
+  box-shadow:0 4px 0 #414854, 0 8px 14px rgba(44,26,16,.24),
+             0 0 0 3px #eaf4fb, 0 0 14px 3px rgba(147,182,208,.55);
+}
+/* AND IT KEEPS THE READY GOLD. `box-shadow` is one property, so the rule above
+   replaced `[data-state="ready"]`'s gold rim outright — which made the plants
+   worth +50% the QUIETEST cells on a mixed board, the exact inversion of what
+   the state is for. A kept ripe cell is two facts and wears both: the gold rim
+   that means "pick me" everywhere in this game, and a frost halo outside it
+   that means "this one paid extra". */
+.wi-plot.kept[data-state="ready"]{
+  box-shadow:0 4px 0 #414854, 0 8px 14px rgba(44,26,16,.24),
+             0 0 0 3px var(--coin), 0 0 0 6px #eaf4fb, 0 0 18px 4px rgba(147,182,208,.6);
+}
+/* The badge stays gold too — it is the same "!" the garden and Fall use, and a
+   state is not a place to re-teach a glyph. */
+.wi-plot.kept .wi-ready{background:linear-gradient(180deg,#ffffff,#bcd6e8);box-shadow:0 2px 0 var(--ink-2), 0 0 0 2px var(--coin)}
+/* ONE GLINT FOR THE WHOLE BED, not one per cell — the same call the Zs took,
+   and for a measured reason. Per-cell it was eight infinite animations: on
+   `left` (a layout property, which docs/05 rules out) that is eight per-frame
+   layouts, and moved onto `transform` to obey that rule it became SIXTEEN more
+   composited layers and 5MB at DPR 3. The recorded crash in this project is
+   layer memory, and the handoff names this exact shape — "a fix that helps
+   frame time can be a liability in memory". A flourish does not get to cost
+   either: the bed is what was kept, so the bed is what catches the light. */
+.wi-glint{
+  position:absolute;inset:0;border-radius:22px;overflow:hidden;
+  z-index:7;pointer-events:none;display:none;
+}
+.wi-board.armed .wi-glint{display:block}
+.wi-glint i{
+  position:absolute;top:-40%;bottom:-40%;left:0;width:22%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:translateX(-140%) rotate(8deg);
+  animation:wiSweep 3.4s ease-in-out infinite;
+}
+/* The rotate is composed INTO each keyframe: a transform in a keyframe replaces
+   the element's own outright, which is a recorded trap and would have
+   flattened the band. */
+@keyframes wiSweep{
+  0%{transform:translateX(-140%) rotate(8deg)}
+  55%,100%{transform:translateX(560%) rotate(8deg)}
+}
+
+/* ---------- the quilt, and the sleeping plant under it ----------
+   Tucked to the SHOULDERS, not over the whole cell: the bloom stays legible
+   while it is covered, so a tucked bed is still a bed you can read and the
+   chip's count has something on the board to point at. */
+.wi-quilt{
+  /* 38%, not 44%: at 44 the quilt swallowed a stage-1 shoot entirely and the
+     board went blank the moment it was tucked. Tucked to the SHOULDERS means
+     something has to be above the covers at every stage. */
+  position:absolute;left:-3px;right:-3px;bottom:-3px;height:38%;
+  z-index:4;pointer-events:none;display:none;
+}
+.wi-plot.tucked .wi-quilt{display:block}
+.wi-quilt svg{width:100%;height:100%;display:block;overflow:visible}
+.wi-plot.tucked .wi-bar,.wi-plot.tucked .wi-wait{display:none}
+/* Only the breath keeps moving under the quilt, exactly as a sleeping creature
+   does — `cr-breathe` at the same 3.6s and the same origin. */
+.wi-plot.tucked .wi-slot svg{animation:wiBreathe 3.6s ease-in-out infinite;transform-origin:50% 96%}
+@keyframes wiBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.028)}}
+
+/* CLEAR OF THE SNOW RAIL. White Zs over the board's white cap is white on
+   white; they hang over the dark frame's right shoulder instead, which is the
+   one part of this board that is reliably dark in both skies. */
+/* OUTSIDE the board, off its right shoulder. Twice now these have been put
+   somewhere white: first over the board's snow rail, then inside the top-right
+   cell — which carries its own white frost rim, so it was the same white-on-
+   white one step over. The board's own dark frame does not extend far enough
+   to hold them, so they hang beyond it, where the world is snow and the ink
+   outline is what makes them read. `overflow:visible` on the board is what
+   lets them. */
+.wi-sleep{position:absolute;right:-30px;top:-6px;z-index:9;display:none;pointer-events:none}
+.wi-board{overflow:visible}
+.wi-board.sleeping .wi-sleep{display:block}
+.wi-zzz{width:54px;height:44px;overflow:visible;display:block}
+/* Visible at rest, drifting as a flourish on top — the same rule the pack badge
+   and the creature Zs are both on. A Z that only exists once a keyframe has run
+   is invisible anywhere the animation clock is not advancing. */
+.wi-z{
+  opacity:.72;transform-origin:50% 50%;
+  animation:wiZfloat 4.8s ease-in-out infinite;
+  animation-delay:calc(var(--i) * -1.6s);
+}
+@keyframes wiZfloat{
+  0%{opacity:0;transform:translate(0,3px)}
+  14%{opacity:.75}
+  32%{transform:translate(-3.5px,-6px)}
+  56%{transform:translate(3.5px,-13px)}
+  80%{opacity:.5;transform:translate(-2.5px,-20px)}
+  100%{opacity:0;transform:translate(1px,-27px)}
+}
+
+/* ---------- the chip above the board ----------
+   Fall's chip geometry line for line — it is the same object in a different
+   season, and restating the recipe is the rule rather than inventing a
+   second one. */
+.wi-chip{
+  position:absolute;left:50%;transform:translateX(-50%);
+  top:-46px;z-index:6;pointer-events:none;
+  display:flex;align-items:center;gap:7px;
+  max-width:96%;padding:6px 13px;white-space:nowrap;
+  border:3px solid var(--ink);border-radius:999px;
+  background:linear-gradient(180deg,#fffdf7,var(--paper-2));
+  box-shadow:0 3px 0 var(--ink-2), 0 6px 10px rgba(44,26,16,.2);
+  font-size:12.5px;font-weight:800;line-height:1;
+}
+/* TWO FLEX CHILDREN — the icon, and the SENTENCE in one span. `gap:7px` on a
+   flex row applies between every child, so a chip whose content is loose text
+   and `<b>` elements makes each of them a flex item: `<b>2 kept</b>, 2 ripe`
+   rendered as "2 kept , 2 ripe" with the gap leaking into the punctuation, and
+   setting `gap:0` then deleted the real spaces instead (flex drops the
+   whitespace BETWEEN items). Wrapping the sentence is the fix that does both.
+   (`.fl-chip` has the same shape and the same leak; recorded in
+   11-known-issues.md rather than changed here, because Fall is not this slice.) */
+.wi-chip svg{width:18px;height:18px;flex:none}
+/* TUCKED IS DRAINED, not a new hue: the interface's own paper with the warmth
+   taken out, exactly as `.cp-head.asleep` does. Asleep is a state, and a state
+   takes the value out of the surface it is already on before it reaches for a
+   colour. */
+.wi-chip.tucked{background:linear-gradient(180deg,var(--paper-dim),var(--paper-dim-2))}
+.wi-chip.frost{background:linear-gradient(180deg,#ffffff,#bcd6e8)}
+
+/* ---------- the one button below the board ----------
+   Same box as `.fl-collect`, including the 132px clearance the band's two
+   buttons force — UPGRADE 34px in from the left, POWER-UP 34px in from the
+   right, and neither is hidden in Winter. The VERB changes; the geometry
+   never does. */
+.wi-act{
+  position:absolute;left:50%;bottom:-58px;transform:translateX(-50%);
+  z-index:6;pointer-events:auto;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  max-width:132px;padding:6px 14px;white-space:nowrap;
+  border:3px solid var(--ink);border-radius:var(--r-md);
+  background:linear-gradient(180deg,#fffdf7,var(--paper-2));
+  box-shadow:0 4px 0 var(--ink-2), 0 8px 14px rgba(44,26,16,.22);
+  font-weight:800;line-height:1.15;color:var(--ink);
+}
+.wi-act[hidden]{display:none}
+.wi-act:active{transform:translate(-50%,3px);box-shadow:0 1px 0 var(--ink-2), 0 4px 8px rgba(44,26,16,.2)}
+.wi-act .a-do{display:flex;align-items:center;gap:5px;font-size:11.5px}
+.wi-act .a-do svg{width:15px;height:15px;flex:none}
+.wi-act .a-val{font-size:15px}
+/* GOLD MEANS "YOU CAN HAVE THIS", so only the collect wears it — the armed
+   chip's exact gold, restated rather than warmed. A tuck pays nothing. */
+.wi-act.pay{background:linear-gradient(180deg,#ffe98a,var(--coin))}
+/* And a tucked bed takes the drained family, because it is asleep. It keeps a
+   lip, at the drained edge — a state that drops its lip stops being an object. */
+.wi-act.rest{
+  background:linear-gradient(180deg,var(--paper-dim),var(--paper-dim-2));
+  box-shadow:0 3px 0 var(--paper-dim-edge), 0 6px 10px rgba(44,26,16,.16);
+}
+.wi-act.rest:active{transform:translate(-50%,2px);box-shadow:0 1px 0 var(--paper-dim-edge)}
+
+/* THE GATE CARD'S SCENE, IN WINTER. Fall's is an autumn sky over autumn ground
+   because the palette holds neither; this is the same argument one season on —
+   and it has to recolour BOTH bands. The ground is `::after` rather than an
+   element, and the hedges are `UI.hedge()`'s own greens, so a sky swap alone
+   left Holly standing on Fall's brown earth between two summer hedges. */
+.gate-scene.winter{background:linear-gradient(180deg,#b9cee0 0%,#eaf4fb 58%,#ffffff 100%)}
+.gate-scene.winter::after{background:linear-gradient(180deg,#ffffff,#eaf4fb 60%,#bcd6e8)}
+/* The hedges keep their shape and take a winter coat. A snow CAP was drawn on
+   top of them first and removed: `.hedge` is the container and the silhouette
+   lives inside its svg, so a `::after` pinned to the container's top edge
+   floats as a white pillow above the hedge rather than lying on it. Recolouring
+   is the honest version of the same idea — the same evergreens, colder — and it
+   costs no geometry that can drift. */
+.gate-scene.winter .hedge svg{filter:saturate(.45) brightness(.82)}
+/* Holly is a FACE where Fall's card carries a bloom, and a face needs the room
+   a bloom does not: at 62px her crown and her petals share the width a
+   daisy's head has all to itself, and she came out a thumbnail. */
+.gate-scene.winter .gate-bloom{width:96px;bottom:10px}
+/* The pad is the ground and the shadow is the contact — and on snow the pad
+   has to be snow's own shadow rather than Fall's warm earth, or Holly stands
+   on a patch of autumn. Same geometry, colder. */
+.gate-scene.winter .gate-bloom::after{
+  width:62px;
+  background:radial-gradient(ellipse at 50% 40%, #b6cbdd 0 60%, rgba(182,203,221,0) 72%);
+}
+
+/* REDUCED MOTION. Every state must still READ with all motion off — the check
+   is not "does it calm down". The frost rim, the quilt and the Zs are all base
+   style, so all that is cancelled here is the flourish on top of them. This
+   block sits AFTER every rule it cancels, because a media query adds no
+   specificity and one written above its target does nothing at all. */
+@media (prefers-reduced-motion:reduce){
+  .wi-z{animation:none;opacity:.8}
+  /* The GLINT GOES AWAY ENTIRELY rather than freezing. docs/05 names the
+     failure by hand — "a diagonal band frozen mid-travel reads as a rendering
+     artefact" — and the Turn button's own reduced-motion state takes a wash
+     rather than a paused band for the same reason. Here the static substitute
+     already exists and is the better one: the frost rim IS the state, so
+     removing the flourish leaves the state fully readable. */
+  /* `.wi-board.armed .wi-glint` (0,2,0) out-specifies a bare `.wi-glint`, and a
+     media query adds no specificity — so the cancel has to match the rule it is
+     cancelling or it does nothing at all. The recorded trap is about ORDER; this
+     is the same trap wearing specificity instead. */
+  .wi-board.armed .wi-glint{display:none}
+  .wi-plot.tucked .wi-slot svg{animation:none}
+  .wi-ready{animation:none}
 }
 
 /* ---------- the season edges ----------
@@ -4997,6 +5379,42 @@ button:focus-visible{
    already puts it above `.scenery` and below `.fall-layer`, `.ui` and
    `.fx-canvas`, each of which carries its own. */
 .wx{position:absolute;inset:0;pointer-events:none}
+
+/* ---------------------------------------------------------
+   PUTTING THE SKY DOWN WHEN IT IS NOT ON
+   ---------------------------------------------------------
+   `opacity:0` hides a layer. It does not RELEASE it. A `mask-image` or a
+   `mix-blend-mode` forces the element onto its own composited layer, and that layer
+   holds a full-window backing store — width x height x dpr² x 4 bytes — for as long as
+   the element is in the tree, whether or not a single pixel of it is ever drawn. Eleven
+   of these hung over a clear sky, which is seventy percent of all slots, and a phone
+   pays for every one of them in the budget that kills tabs rather than the one that
+   drops frames. Measured: dropping them takes the mask-held layers from 131.6 MB to
+   41.6 MB at DPR 3.
+
+   `mask-image` and `mix-blend-mode` rather than `display:none`, and that is the whole
+   care in this block: **you cannot transition out of `display:none`.** A layer that
+   appears in the same frame its opacity is told to rise has nothing to rise from, so
+   every fade-in in the Sky Pass would become a pop. Dropping only the mask and the blend
+   leaves the element in the tree with its opacity transition intact — and while it is
+   off, it is at `opacity:0`, where a mask and a blend mode have nothing to change.
+
+   Each gate is the exact condition under which its layer can have any opacity, including
+   the tail: `data-weather` is held through the end phase and released after the tail
+   (`HOLD` in `ui-weather.js`), which outlives every fade-out here. **`.wx-ground` is
+   deliberately absent** — the wet ground dries for thirty seconds after the sky has gone
+   back to clear, on the base rule, which is the "that happened" trace the pass exists to
+   leave. It keeps its layer and earns it. */
+#game:not([data-weather="rain"]):not([data-weather="storm"]) :is(.wx-wash,.wx-front),
+#game:not([data-weather="storm"]) :is(.wx-bolt,.wx-flash,.wx-flash-under),
+#game:not([data-weather="aurora"]) :is(.wx-dusk,.wx-ribbon),
+#game:not([data-weather="wonderfall"]) .wx-veil,
+#game:not([data-sunbreak="1"]):not([data-sunbreak="fade"]) .wx-sunbreak,
+#game:not(.wx-cue) .wx-takeover{
+  -webkit-mask-image:none;
+  mask-image:none;
+  mix-blend-mode:normal;
+}
 
 /* ---------------------------------------------------------
    THE FRONT — the announce channel. One channel: clouds.
@@ -5664,25 +6082,35 @@ button:focus-visible{
    clipping the padding box used to do. */
 .wx-veil::before{
   content:'';position:absolute;
-  left:0;top:0;width:800%;height:100%;
+  left:0;top:0;width:500%;height:100%;
   background:linear-gradient(125deg,var(--wonder-sweep));
   /* One TILE, and the tile is the thing to get right. `background-size:400% 400%` on the
      veil made an image 4x the window in both axes and — because backgrounds repeat by
-     default — TILED it. Percentages here resolve against this child's own box, so 50% of
-     8W is 4W and 400% of H is 4H: the same tile, repeating the same way. A first attempt
+     default — TILED it. Percentages here resolve against this child's own box, so 80% of
+     5W is 4W and 400% of H is 4H: the same tile, repeating the same way. Get that
+     fraction wrong and the tile is the wrong size, which is a quarter of the screen
+     different and completely invisible in the diff of the CSS. A first attempt
      used one un-repeated tile and slid it off the left edge, which drained the colour out
      of the lawn for most of the cycle and was caught by a pixel diff rather than by
      reading the code. */
-  background-size:50% 400%;
+  background-size:80% 400%;
   background-position:0 50%;
 }
-/* Two tiles wide, and the slide is exactly one tile — so the wrap lands on identical
-   pixels and there is no seam to see. The old form crossed three tiles in five seconds,
-   which is one tile every five-thirds of a second: same speed, same picture, and the
-   engine slides a layer instead of repainting a full-window gradient every frame. */
+/* The slide is exactly ONE TILE, so the wrap lands on identical pixels and there is no
+   seam to see. The old form crossed three tiles in five seconds — one tile every
+   five-thirds of a second: same speed, same picture, and the engine slides a layer
+   instead of repainting a full-window gradient every frame. Measured on a full board:
+   a steady 16.67 ms against 19.6-21.1 ms and about one frame in seven dropped.
+
+   **Five tiles wide, and not one more.** A composited layer costs its own area in
+   memory — width x height x dpr² x 4 bytes — so this element is the single largest
+   thing the game asks the compositor for, and at eight tiles it was 90 MB at DPR 3. Five
+   is the minimum that works: the layer starts at [0, 5W] and ends at [-4W, W], which
+   covers the window exactly at the far end of the travel. Widening it buys nothing and
+   costs 11 MB a tile. */
 @keyframes wxVeilShift{
   from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(-50%,0,0)}
+  to{transform:translate3d(-80%,0,0)}
 }
 /* Both keyframes are this sky's own. `wxVeilShift` is the shimmer rebuilt as a slide
    (see `.wx-veil::before`); `wxWonderWarp` is the breathing at weather strength, and it
@@ -5953,13 +6381,13 @@ button:focus-visible{
   #game[data-weather="aurora"][data-wx-phase="linger"] .cr-eyes,
   #game[data-weather="aurora"] .tf-head{transition:none}
 
-  /* The veil hangs there, one colour, no shimmer and no breathing. 38% of the sweep
-     was 0.38 × −3W against the old background-position; against the child's own 4W box
-     that is −28.5%, which is the same stripe of rainbow standing still. */
+  /* The veil hangs there, one colour, no shimmer and no breathing. 38% of the old
+     sweep was 0.38 x -12W = -4.56W, and the tiles repeat every 4W — so -0.56W shows the
+     same stripe, which against this child's own 5W box is -11.2%. */
   #game[data-weather="wonderfall"][data-wx-phase="transform"] .wx-veil::before,
   #game[data-weather="wonderfall"][data-wx-phase="linger"] .wx-veil::before{
     animation:none;
-    transform:translate3d(-57%,0,0);
+    transform:translate3d(-11.2%,0,0);
   }
   /* Held, not breathing — and on the same layers the moving version uses, never
      on `.scenery`, whose box owns the bottom edge and whose filter cannot be

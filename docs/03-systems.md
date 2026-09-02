@@ -438,6 +438,7 @@ cheat exercises the feature it claims to test, and the animation seen is the one
 | Jump ahead | +1 / +3 / +6 Turns (`Dev.jumpTurns`). Each Turn earns its way there through the real faucet and runs the real `turnYear()`; the garden is wiped once per Turn and the player lands bare with Saved Seeds banked |
 | Play the whole sky | Runs a sky's entire sequence — front, arrive, linger, end — through `UI.weatherSequence()`, which is the real code path. Holding a sky can only ever park on the transform; this is the only way to see a front or an end on demand. The Sunbreak button is **daytime only** (it early-returns at night), and the panel's last line prints the day phase so you know whether to wait |
 | Frame rate | Shows and hides the frame-rate readout (`UI.perf`), and starts a fresh measuring window. See below |
+| Find the cost | Switches one layer off so the readout can say what it was costing. **These change how the game looks on purpose** — they are a measuring tool, not settings, and there is no desktop substitute for them because no desktop reproduces what iOS charges for a full-screen blend |
 
 ### The frame-rate readout
 
@@ -1083,13 +1084,38 @@ time, excluded from the bed math (it neither blocks nor collects a windfall), an
 every running long timer it survives the Turn untouched. Fall opens at
 `turnsCompleted >= DATA.year.fallTurn`; nothing renders until phase 3.
 
+**Winter, as simulation:** `state.winter.grid` is eight cells (`DATA.winter.plots`) of
+`{ seed, plantedAt, grow, ready, kept }`, plus one bed-level `tuckedAt` timestamp.
+`winterPlant` / `processWinter` / `winterHarvest` / `winterHarvestAll` run the board.
+Winter plants pay `yield` flat and are outside every flower system — no rarity, no
+mutations, no gems, no `discovered`, no pantry, no bench, no Stand, and, unlike Fall's
+windfall, **no `state.year.stats` counter either**. They count generic `harvest` quest
+tracks and nothing else, no growth modifier reaches them, and they never enter
+`passiveIncomeRate()`.
+
+**The snowfall** is derived rather than armed, and that is the one structural difference
+from the windfall. Winter ripens with the app shut, so no code runs at the moment a plant
+opens: `winterDeriveKept()` compares each cell's computed ripen instant
+(`plantedAt + grow`) against the standing tuck window and writes `kept` wherever it lands
+inside, running at every point ripeness is first observed — `load()`, `reconcile()`,
+`processWinter()` on the tick, and both collect paths. **Tucking after a plant has opened
+earns nothing**, and an earned mark is never voided. **First light is an event**: the first
+collect after any covered plant has opened clears `tuckedAt`.
+
+`winterHarvestAll()` is **not** a `fallHarvestAll()` mirror. It takes every ripe plant, kept
+or not, in one atomic commit, and prices the snowfall onto the kept subset only — Fall's
+marks and Fall's collection are the same set and Winter's are not. `winterBedValue()`
+returns exactly what that tap will pay. Winter opens at
+`turnsCompleted >= DATA.year.winterTurn`; **the Turn never touches it**, including its ripe
+plants, so a kept bloom crosses a Turn intact and pays into the year it is collected in.
+
 **Developer drivers** (the phase-1 review surface): the dev sheet's Garden Year rows show
 the live projection — year, earnings against the floor, base × tally → pouch, gate status
 — with Earn +25K/+100K/+400K (`Dev.driveYear`, real earnings), a canned mid-game Tally
 (`Dev.setYearStats`), Run the Turn (`Dev.runTurn`, blessing the cheapest flower with room),
 **Jump ahead +1/+3/+6 Turns** (`Dev.jumpTurns`), Saved Seeds and petal
 purchases through the real `buyPetal`, **Unlock the next seed** (`Game.unlockSeed` through the
-real charge path, so the gold wall can be paid and felt), and Fill/Ripen/Harvest the Fall bed.
+real charge path, so the gold wall can be paid and felt), Fill/Ripen/Harvest the Fall bed, and Winter's own row — Plant the bed, Tuck it in, **Sleep a whole night** (`Dev.nightWinter`, which winds the plant clocks past their grow AND the tuck back further, then lets `winterDeriveKept()` write the marks through the real path rather than setting `kept` by hand) and Collect the morning.
 `Dev.grantGold`
 is the cheat faucet — wallet only, never the meter — and the Settings gold button routes
 through it.
@@ -1335,6 +1361,73 @@ that ripened overnight is announced by the dot and nothing else.)*
 **Crops are not flowers and are not drawn like flowers**: a berry on a stem, a gourd, an ear of
 wheat, never a radial bloom. Their rows carry three stat pills where a seed row carries five — no
 verb chip, no rarity, no gem pill — and the shorter row is itself the tell.
+
+### Winter — the night shift (2026-09-01, slice C)
+
+**A season is a speed and a rule.** Winter's speed is **half a day to two days** — the longest clock
+class in the game — and Winter's rule is that **the night pays extra when the garden was kept**.
+Fall has the windfall; Winter has the **snowfall**. It opens at `DATA.year.winterTurn` (Turn 3), all
+eight plots at once, and its keeper is **Holly**, the winter rose.
+
+**The ritual is two taps a day apart.** In the evening, one tap on the button under the board tucks
+the bed in: quilts settle over the plots and the plants sleep. In the morning, whatever *opened
+under the quilt* wears a frost rim and pays **+50%** when it is collected. The tuck is
+**time-free** — tucking at two in the afternoon is fine, because it means *goodnight* whenever the
+player's day ends rather than whenever a clock says so.
+
+**Nothing is ever lost to a night.** No frost damage, no wilting, no decay; an untucked bed grows at
+full speed and pays full base. The tuck **adds and never protects**, and the snowfall is an
+appointment rather than a test — like the windfall, it is meant to be earned by anyone playing the
+season at all, and the yields are priced assuming it.
+
+**`kept` is derived from timestamps, never observed.** Winter ripens with the app shut, so no code
+runs at the moment a plant opens. The rule is a comparison: a plant is kept iff its computed ripen
+instant (`plantedAt + grow`) falls inside the recorded tuck window. The derivation runs wherever
+ripeness is first observed — load, reconcile, tick, collect — and the mark is then persisted per
+cell. Two consequences the design turns on: **tucking after a plant has already opened earns
+nothing**, and **an earned mark is never voided** by replanting, by a partial collect, by the night
+ending, by a Turn, or by a year of neglect.
+
+**First light is an event, not an hour.** The first collect *after any covered plant has opened*
+ends the night: the quilts lift, the bed's tuck clears, and anything that opens afterwards is unkept
+until the next tuck. Collecting something that opened *before* the tuck does not end it — nothing
+covered has happened yet.
+
+**The morning collect takes everything and pays the bonus on the kept subset.** This is the one
+place a literal mirror of Fall would be wrong: Fall's marks and Fall's collection are the same set,
+and Winter's are not. `Game.winterHarvestAll()` takes every ripe plant, kept or not, in one atomic
+commit, and prices the snowfall onto the kept ones only. `Game.winterBedValue()` returns exactly
+what that tap will pay, so the number on the button is the number the tap pays. **A mixed bed** —
+kept beside unkept-ripe — is the morning that shows the difference, and it is a named test because
+the all-kept morning is the one walk that hides it.
+
+**The rule lives on the chip above the board**, in Fall's chip grammar: *"Tucked in — 3 growing"*,
+*"2 kept blooms waiting — +50%"*. Holly's lines are flavour and are never load-bearing.
+
+**Winter plants are outside every flower system**, Fall's precedent extended: no rarity, no
+mutations, no gems, never `discovered`, no pantry, no bench, no Stand, and — unlike Fall — **no
+`state.year.stats` either.** Winter is the quiet season and a Tally line can arrive later with the
+story. They count generic `harvest` quest tracks and nothing else, no growth modifier reaches them,
+and they never enter `passiveIncomeRate()`.
+
+**The Turn never touches Winter, including its ripe plants.** Doc 32's in-flight auto-collect rule
+is scoped to the main garden: a ripe Winter plant — kept or not — crosses the Turn intact and pays
+into the year it is collected in. Holding a ripe bed through a Turn is therefore good play, a
+bounded vault of at most eight × top cost × 2.1 into a fresh purse; it is **accepted as cosy
+planning** rather than clamped, and if live play shows it distorting the Turn the answer is the
+Preserve's grammar (doc 41).
+
+**Winter plant ids are append-only once shipped** — never renamed, never removed. The load path
+drops an unknown id to an empty cell, and the season advertises two-day holds, so a renamed id would
+silently delete a bloom somebody was saving.
+
+**Holly's introduction is two beats in two rooms.** Beat one is the Turn-3 ceremony's Winter gate
+card, on Fall's `fallOpens` pattern — the gate lifts where the player is standing. Beat two is
+`hollyIntro`, spoken on the player's first entry to Winter, and its one-shot is exposed as
+`Game.hollyIntroPending()` / `Game.consumeHollyIntro()` so the caller can **draw the line first and
+spend the flag second**. The meadow's signpost consumed its flag at the moment it decided to speak
+and wrote the line into a node that was not on screen; that is the recorded cost of getting this
+wrong.
 
 ### Locked land
 

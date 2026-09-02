@@ -10,7 +10,7 @@ Last updated: **2026-09-01** (the growth stages pass)
 > .9s — approved values shipped verbatim in `DATA.growth`). The shrunken-bloom middle stage is
 > gone; so are the numeric `data-stage` rules, the orphan stage-0 rule, and the
 > `transform-origin:50px 44px` line whose double-count was punch list `#14` — that bug is gone by
-> construction, and the item's keeper should close it against the decision log.
+> construction, and the punch list's keeper has already pruned `#14` against this pass's commit.
 >
 > **The blooms did not move: zero differing pixels on a full ripe board, before vs after,
 > re-derived independently.** The instrument is committed — `node tools/stage-parity.js` shoots two
@@ -23,6 +23,13 @@ Last updated: **2026-09-01** (the growth stages pass)
 > along in the same commit. Both 2026-09-01 (stages) entries in
 > [10-decision-log.md](10-decision-log.md) carry the reasoning; the spike stays live for future
 > tuning at `tools/stage-spike.html`, now reading the shipped `DATA.growth`.
+>
+> **The Unity handoff shipped with it: all 76 per-stage renders** — every species at every stage —
+> **exported to `art/exports/stages/`** by `node tools/export-icons.js`, each file self-contained
+> with the stage pose baked from the REAL `style.css` block (read and rewritten at export time, so
+> it cannot drift; the exporter refuses to run if the block's anchors move). The screens gallery
+> was regenerated the same day, so [44-screens.md](44-screens.md)'s summer garden shows the
+> four-stage board the players see.
 
 Read this first if you're picking up the project cold. It covers where things stand, what's been
 decided, and what to do next. Update it at the end of any significant session.
@@ -1281,6 +1288,113 @@ re-keyed in the same slice. Scope held as one piece, as promised.
 
 ## The current task
 
+**SLICE C — WINTER, THE NIGHT SHIFT — IS PLAYABLE ON `main`.** The spec is
+[46-the-night-shift.md](46-the-night-shift.md); read it twice before touching anything here.
+
+### The five-minute check — Winter, on the phone
+
+Every step below was walked in a headless browser before it was written down, and two of them are
+not what you would guess.
+
+1. **Developer tools → Jump ahead → +1 Turn, twice.** Two, not three — and this is the step that
+   surprises. *Jump ahead* calls `turnYear()` directly, so it skips the ceremony, and **the Winter
+   gate card lives in the ceremony's fifth beat.** Jumping straight to Turn 3 opens the season and
+   you never see Holly introduced.
+2. **Take the third Turn yourself**, from the dock. Walk all four beats: turn the year, bless a
+   flower, watch the Tally count, and on the last beat the Summer flower says *"A whole new year —
+   and somewhere cold to put it. Be nice to her"* over a card carrying **Holly's face** and *"Winter
+   is open · past Fall, on the right"*. **That is beat one of her introduction.**
+3. **Swipe left twice** — past Fall, into Winter. Holly is in the middle cell and she says four
+   lines, about three seconds apart. **Watch that they all arrive**: the one-shot is spent only
+   after the last one has drawn, which is the meadow-signpost lesson applied. Leave halfway and come
+   back and she starts over; let her finish and she never says them again.
+4. **Tap an empty plot, plant Snowdrops.** Note there is no button under the board while the bed is
+   empty — the chip carries the rule instead.
+5. **Tuck the bed in.** Quilts settle, the plants sleep, the chip goes drained and reads *"Tucked in
+   — first up in 12h"*, and the button becomes *"Tucked in / goodnight"*. Nothing is at stake: no
+   frost, no wilt, nothing lost to a night, ever.
+6. **Developer tools → Winter → Sleep a whole night.** This winds the plant clocks past their grow
+   AND the tuck back further, then lets the real derivation write the marks — a cheat that set
+   `kept` by hand would show you a morning the engine would never produce.
+7. **Back in Winter:** every kept bloom wears a gold ring *and* a frost halo, the chip counts them,
+   and the one button is gold and says what the night is worth. Collect it and Holly takes the
+   credit.
+8. **Once more with Reduced Motion on.** Every state must still read — the frost rim, the quilts and
+   the Zs are all base style, and only the glint and the drift go away.
+9. **Developer tools → Simulate an absence → 24h**, with a tucked bed and an empty Summer garden.
+   The welcome-back scene must appear on Winter's news alone: *"Winter opened 8 blooms overnight
+   under the quilt — the snowfall pays +50% on those. Holly kept watch."*
+10. **Swipe back to Summer and to Fall** and confirm nothing else moved — and that Fall's flower now
+    speaks, which it has not done since Fall shipped.
+
+
+
+| Gate | State |
+| --- | --- |
+| 1 · Two spikes, then stop | **Closed.** Both live. The owner spent the gate on play rather than reading — *"go with your recommendation on everything"* — so every question was ruled by the builder and argued in the 2026-09-01 gate-1 decision-log entry |
+| 2 · Annotations build verbatim | **Closed with gate 1** |
+| 3 · Engine as pure simulation | **Shipped.** 1,642 assertions, every guard sabotaged |
+| 4 · The surface | **Shipped.** Board, chip, the one button, Holly, the picker, the gate card, the welcome-back line, the avatar picker |
+| 5 · The gauntlet | **Three rounds run, findings fixed, NOT re-run clean.** Eight critics; the four that mattered were things no green suite would catch — Holly failing her own silhouette gate, the sleeping face being unreachable code, a power-up spent in Winter buying nothing, and her intro spent behind the plant picker. Everything found is fixed and the suite is green. **A third round has not been run against the result** |
+
+**Four things about this slice that are not obvious from the diff.**
+
+1. **`kept` is derived from timestamps and then persisted, and that is the season.** Winter ripens
+   with the app shut, so no code runs when a plant opens; the mark is a comparison of the computed
+   ripen instant against the recorded tuck window. Tucking after a plant has opened earns nothing,
+   and an earned mark is never voided by anything.
+2. **`winterHarvestAll()` is NOT a `fallHarvestAll()` mirror.** It takes every ripe plant and pays
+   the snowfall on the **kept subset only** — Fall's marks and Fall's collection are the same set,
+   Winter's are not. The mixed bed is a named test because the all-kept morning hides it.
+3. **"Fall's flower cannot speak" was two bugs.** The node (moved, per season) and `sayText()`'s
+   coach test, which refused every line in a season room because the coach is `display:none`'d there
+   while `hidden` stays false. Fall's `windfall` line has now drawn for the first time since Fall
+   shipped. `say()` also gained a room gate, or the Summer flower's lines come out of Holly's mouth.
+4. **The play model is one file now** — `tools/play-model.js`, shared by `year-sim` and
+   `order-gold`, seeded, on a fixed epoch. See below; it found two real things on its first run.
+
+**THE ONE ECONOMY NUMBER THE OWNER SHOULD SEE.** `node tools/year-sim.js 14 winter` passes guardrail
+one — no rung's single full kept night clears both Turn gates at Turns 3–6 — **by 7.5%**. Below a
+lifetime of **48.9M gold** the richest kept night (eight Camellia, net 1.408M) does clear both, and
+this model's poorest Turn-3-to-6 player sits at 52.5M. That is a thin margin on a model that runs
+hot against doc 33's own year-one target. Every number in `DATA.winter` is provisional and the ladder
+is the owner's to rule on; raising the top rung's cost lowers its net and widens the margin.
+
+**What is still open, honestly.**
+
+1. **Gate 5 has not had a clean round.** Three rounds ran — eight critics, then their verifiers —
+   every finding is fixed and the suite is green at 1,642, but the critics have not been re-run
+   against the result. That is the next thing anyone picking this up should do. Worth knowing what
+   the rounds actually caught, because it says where to point the next one: **the suite was green
+   throughout**, and the worst findings were a character failing her own silhouette gate, a sleeping
+   face that was unreachable code, a power-up spent for nothing, an intro spent behind a sheet, an
+   intro spent 2.9 seconds late, and a reset that stranded the player in a season. **None of those
+   is the kind of thing an assertion sees.**
+2. **The fix round's five collision surfaces have STILL not landed.** Slice C touched four of them:
+   `goSeason()` is ternary, `seasonWaiting()` is widened, `renderRail()` carries the #11 room filter
+   (which is RULED and names Winter in its own words), and Winter's controls joined `noSwipe`.
+   **#15's season-tab retirement is the one that will conflict** — `renderSeasonEdges()` is
+   unchanged, Winter now has a tab, and `tools/capture-screens.js` drives three scenes through those
+   tabs. `git fetch` before touching `ui.js`.
+3. **The economy number the owner should rule on**, from `node tools/year-sim.js 14 winter`:
+   guardrail one passes **by 7.5%**. Below a lifetime of **48.9M gold** the richest kept night
+   (eight Camellia, net 1.408M) clears both Turn gates on its own, and this model's poorest
+   Turn-3-to-6 player sits at 52.5M. Thin, on a model that runs hot against doc 33's own year-one
+   target. Raising the top rung's cost lowers its net and widens the margin. **Every number in
+   `DATA.winter` is provisional and the ladder is the owner's.**
+4. **Winter buys gold and spends Turns.** Over thirty days the arm that plays Winter turns 16 times
+   against 21, and the Turn is where the compounding is. Reported and not tuned — the capital Winter
+   parks is capital a sleeping player was not cycling anyway. Doc 46's own metric is the one to
+   read: **a kept morning is worth a median 23% of that day's income.**
+5. **Fall is still not in the welcome-back report**, and Winter's arrival makes that louder rather
+   than quieter — two of the three gardens now report an overnight and the middle one does not.
+   Deliberately left, because Fall is not this slice: it is a `fallRipe` count beside Winter's in
+   the same payload.
+6. **Fall's bed chip double-spaces around its bold words** — the same flex-gap leak Winter's chip
+   had, and one line of CSS. It is `.fl-chip`'s, not Winter's.
+
+---
+
 **THE OVERNIGHT FIX ROUND IS DONE — nine items off the punch list, all nine shipped and pushed.**
 Two of them want the owner's *ear* before anything else, and two carry a decision made in their
 absence that is theirs to overturn. The morning script is below; do it in that order, because the
@@ -2304,6 +2418,19 @@ That inversion was inherited from the frozen economy port; it is fixed. What rem
 the Orchid throughput dip and the identical Aurora/Celestial rates.
 
 ## Traps in this codebase
+
+**`opacity:0` HIDES a layer. It does not RELEASE it — and the bill is memory, which no frame timer
+can see.** A `mask-image` or a `mix-blend-mode` puts an element on its own composited layer and
+holds a full-window backing store there (width x height x dpr² x 4 bytes) for as long as it is in
+the tree, drawn or not. Eleven of those hung over a clear sky: **80 layers, 343 MB at DPR 3**, of
+which 118 MB was masks on invisible weather. On a desktop that costs nothing, which is why every
+frame measurement ever taken on this game called it healthy; on iOS it is the budget a tab gets
+killed for. `node tools/probe.js layers:3` is the instrument. The fix is to drop the mask and the
+blend under a `:not()` gate naming the state that needs them — **not `display:none`, because you
+cannot transition out of `display:none`** and every fade-in becomes a pop. And watch for the
+opposite trap in the same breath: a fix that helps frame time can be a liability in memory. This
+pass's own veil rewrite was a clean win on the timer and the single largest layer in the game at
+90 MB.
 
 **A custom property written on a HIGH element invalidates everything beneath it, and the cost is
 WHICH ELEMENT — not which property, and not how many.** Three `--shake-*` writes on `#game` measured
