@@ -62,11 +62,15 @@ that file will be missing offline, and the game will fail to boot without a netw
 maintenance obligation this system creates.
 
 **Announcement art has the same obligation** (2026-08-30). `art/announcements/<id>.png` is the only
-raster the game itself loads — the narrow exception written up in
+raster the live game on `main` loads — the narrow exception written up in
 [09-conventions.md](09-conventions.md) — and an installed app that cannot reach it draws a broken
 square in the middle of a dialog whose single button is the only way out. Every row added to
 `DATA.announcements` adds its image to `CORE` in the same commit. `VERSION` is **6** as of that
 change.
+
+**On `art/aaa-*`, `art/images/` joins that list.** The plot tile, flower-buddy stills and season
+backgrounds are precached the same way. Forgetting `plot-base.png` is eight empty squares instead of
+one broken announcement. `VERSION` is **32** as of the wood-tile swap.
 
 ## Icons
 

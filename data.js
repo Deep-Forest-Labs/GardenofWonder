@@ -674,6 +674,12 @@ const DATA = {
      write what it feels like to play, not what was done. */
   changelog: [
     {
+      date: '2026-09-03',
+      lines: [
+        'The plots sit on a wooden tile now, not a planter of soil.'
+      ]
+    },
+    {
       date: '2026-09-01',
       lines: [
         'Flowers grow up properly now — a sprout, then a stem, then a closed bud in the flower’s own colours, opening just before it’s ready to pick.',

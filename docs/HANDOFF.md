@@ -1,6 +1,10 @@
 # Handoff — Current State and Next Steps
 
-Last updated: **2026-09-01** (the growth stages pass)
+Last updated: **2026-09-03** (art/aaa-v2 — wood tile plots)
+
+> **ON `art/aaa-v2` THE EIGHT PLOTS ARE ONE WOODEN TILE.** Planter and soil are gone. The backing is
+> `art/images/plot-base.png`, owner-supplied, shared across seasons. Flowers sit on the wood. Fall
+> and Winter still use their own boards. This is an art-branch look, not a `main` change.
 
 > **THE GROWTH STAGES PASS LANDED 2026-09-01 — every flower grows through four stages, and the
 > ripe blooms are proven untouched.** Sprout (shared cotyledons in the species' leaf colour), stem,
@@ -2418,6 +2422,12 @@ That inversion was inherited from the frozen economy port; it is fixed. What rem
 the Orchid throughput dip and the identical Aurora/Celestial rates.
 
 ## Traps in this codebase
+
+**The plot tile's transparent padding is the drawing, not a crop to fix.** `plot-base.png` is 1408²
+with opaque bounds at roughly 14% / 16% / 15% / 7% (top / left / right / bottom). `background-size:
+contain` keeps the rounded corners. `cover` (or a scale that "closes the gaps") clips them. The
+empty-mark window (`--soil-top` / `--soil-bottom`) is percentages of the *plot*, which already
+includes that padding — retune from `tools/png-bounds.js`, do not guess from the wood face alone.
 
 **`opacity:0` HIDES a layer. It does not RELEASE it — and the bill is memory, which no frame timer
 can see.** A `mask-image` or a `mix-blend-mode` puts an element on its own composited layer and

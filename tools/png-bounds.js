@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* PNG opaque bounds without deps — node tools/png-bounds.js art/images/soil-spring.png */
+/* PNG opaque bounds without deps — node tools/png-bounds.js art/images/plot-base.png */
 const fs = require('node:fs');
 const zlib = require('node:zlib');
 const path = require('node:path');
@@ -90,7 +90,7 @@ function bounds(data, w, h, alphaMin = 8) {
 const files = process.argv.slice(2);
 if (!files.length) {
   const dir = path.join(__dirname, '..', 'art', 'images');
-  files.push(...fs.readdirSync(dir).filter((n) => /^soil-|^planter-/.test(n)).map((n) => path.join(dir, n)));
+  files.push(...fs.readdirSync(dir).filter((n) => /^plot-base\.png$/.test(n)).map((n) => path.join(dir, n)));
 }
 for (const file of files) {
   const { w, h, data } = decodePng(file);

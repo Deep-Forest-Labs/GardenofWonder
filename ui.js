@@ -65,9 +65,8 @@
          for the life of the node and the stylesheet decides when a sky darkens
          it. Nothing here has to know what the weather is. */
       b.innerHTML = `
-        <span class="plot-art plot-art-soil" aria-hidden="true"></span>
+        <span class="plot-art" aria-hidden="true"></span>
         <div class="plot-inner wx-wet"></div>
-        <span class="plot-art plot-art-frame" aria-hidden="true"></span>
         <div class="plant-slot"></div>
         <div class="empty-mark">${Icons.get('plantSpot')}</div>
         <div class="lock-badge">${Icons.get('lock')}<div class="lock-cost">${Icons.get('coin')}<span></span></div></div>

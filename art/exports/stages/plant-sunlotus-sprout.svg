@@ -125,6 +125,9 @@
 .f-stemwrap{transform-origin:50% 120px;transform:scaleY(var(--sg,1))}
 .f-leaves{transform-origin:50px 96px;transform:scale(var(--lg,1));opacity:var(--lo,1)}
 .f-stemwrap,.f-head,.f-leaves,.f-petals{transition:transform .6s cubic-bezier(.34,1.4,.64,1)}
+
+
+
 .f-sprout,.f-bud{display:none;opacity:0}
 .stage-stem .f-sprout,
 .stage-stem .f-bud,
@@ -143,6 +146,7 @@
 .stage-bud .f-bud-body{transform:translateY(var(--bud-drop,5px))}
 .stage-bud .f-head{transform:translate(50px,44px) scale(.22);transform-origin:0 0}
 .stage-bud .f-petals,.stage-bud .f-core,.stage-bud .f-ring{opacity:0}
+
 .stage-bloom{--sg:1;--lg:1}
 .stage-bloom .f-head{transform:translate(50px,44px) scale(var(--bloom,1));transform-origin:0 0;transition:transform var(--unfurl,.9s) cubic-bezier(.3,1.25,.5,1)}
 .stage-bloom .f-petals,.stage-bloom .f-core,.stage-bloom .f-ring{transition:transform .6s cubic-bezier(.34,1.4,.64,1),opacity .5s ease .12s}

@@ -348,7 +348,10 @@ intended: same grammar, different verb, now said in the surface rather than in a
 ### 2. Every surface is built from the same five-layer recipe
 
 This is the house material, and it is written down here because it is the thing that makes a flat
-shape read as an object. From `.plot`:
+shape read as an object. From `.plot` on `main`. **On `art/aaa-v2` the eight plots drop that recipe
+for one honey-wood tile**, `art/images/plot-base.png` — the planter rim and the soil patch are gone,
+and the bloom sits on the wood. Fall's trug and Winter's frame are untouched; they are other rooms.
+From `.plot`:
 
 ```css
 background:

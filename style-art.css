@@ -1,4 +1,4 @@
-/* art/aaa-v1 — raster planter + soil layers (see art/images/, art/video/) */
+/* art/aaa-v2 — one wood tile per plot, not planter+soil (see art/images/, art/video/) */
 
 /* CSS sky stays up until a season bg video loads (see syncPlanterArt) */
 .game.art-planters.art-has-bg .scenery-warp .sky,
@@ -98,7 +98,7 @@
   bottom:calc(100% + 22px);
 }
 
-/* No shared wooden tray — flat planters tile evenly in a tight 3×3 */
+/* No shared wooden tray — wood tiles sit in a tight 3×3 */
 .game.art-planters .garden{
   background:none;
   border:none;
@@ -120,7 +120,7 @@
   display:none;
 }
 
-/* Square plots — uniform scale (planters are flat/frontal, no row perspective) */
+/* Square plots — uniform scale (tiles are flat/frontal, no row perspective) */
 .game.art-planters .plot,
 .game.art-planters .garden > .flower-cell{
   width:auto;
@@ -140,11 +140,11 @@
   overflow:visible;
 }
 
-/* Soil window from art/images/soil-*.png opaque bounds (tools/png-bounds.js) */
+/* Content window from art/images/plot-base.png opaque bounds (tools/png-bounds.js) */
 .game.art-planters .plot{
-  --soil-top:9%;
-  --soil-bottom:24%;
-  --plant-anchor:34%;
+  --soil-top:14%;
+  --soil-bottom:7%;
+  --plant-anchor:9%;
 }
 
 .game.art-planters .plot-inner{
@@ -268,7 +268,7 @@
   filter:drop-shadow(0 4px 6px rgba(44,26,16,.16));
 }
 
-.game.art-planters .plot[data-state="locked"] .plot-art-soil{
+.game.art-planters .plot[data-state="locked"] .plot-art{
   filter:saturate(.35) brightness(.88);
 }
 
@@ -305,15 +305,13 @@
 .game.art-planters .plot-art{
   position:absolute;
   inset:0;
+  z-index:0;
   pointer-events:none;
+  background-image:url('art/images/plot-base.png');
   background-repeat:no-repeat;
   background-position:center;
   background-size:contain;
 }
-
-.game.art-planters .plot-art-soil{z-index:0}
-.game.art-planters .plot-inner{z-index:1}
-.game.art-planters .plot-art-frame{z-index:2}
 
 .game.art-planters .plot-inner::after{display:none}
 
@@ -330,11 +328,3 @@
   z-index:4;
 }
 
-.game.art-planters[data-planter-season="spring"] .plot-art-soil{background-image:url('art/images/soil-spring.png')}
-.game.art-planters[data-planter-season="spring"] .plot-art-frame{background-image:url('art/images/planter-spring.png')}
-.game.art-planters[data-planter-season="summer"] .plot-art-soil{background-image:url('art/images/soil-summer.png')}
-.game.art-planters[data-planter-season="summer"] .plot-art-frame{background-image:url('art/images/planter-summer.png')}
-.game.art-planters[data-planter-season="fall"] .plot-art-soil{background-image:url('art/images/soil-fall.png')}
-.game.art-planters[data-planter-season="fall"] .plot-art-frame{background-image:url('art/images/planter-fall.png')}
-.game.art-planters[data-planter-season="winter"] .plot-art-soil{background-image:url('art/images/soil-winter.png')}
-.game.art-planters[data-planter-season="winter"] .plot-art-frame{background-image:url('art/images/planter-winter.png')}

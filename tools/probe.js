@@ -44,6 +44,7 @@ const { spawn } = require('node:child_process');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, '.probe');
@@ -60,6 +61,9 @@ function findChrome() {
     '/usr/bin/google-chrome',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    path.join(process.env.LOCALAPPDATA || '', 'Google', 'Chrome', 'Application', 'chrome.exe'),
   ].filter(Boolean);
   for (const c of candidates) if (fs.existsSync(c)) return c;
   throw new Error(
@@ -262,6 +266,7 @@ async function main() {
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;
 
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'probe-'));
   const chrome = spawn(findChrome(), [
     '--headless=new',
     '--remote-debugging-port=0',
@@ -270,7 +275,7 @@ async function main() {
     '--hide-scrollbars',
     '--mute-audio',
     '--disable-dev-shm-usage',
-    '--user-data-dir=' + fs.mkdtempSync('/tmp/probe-'),
+    '--user-data-dir=' + dataDir,
     /* Extra Chrome flags, space-separated. `tools/skybench.js` uses it to turn the
        frame limiter off, which is what turns a vsync-quantised cadence into a
        straight measurement of what a frame costs. */
@@ -278,20 +283,39 @@ async function main() {
     'about:blank',
   ]);
 
-  // Chrome prints its debugging endpoint to stderr, mixed in with noise.
+  // Mac/Linux Chrome prints ws:// on stderr. Windows Chrome 152 writes
+  // DevToolsActivePort instead and leaves stderr empty.
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
+    let done = false;
+    const finish = (url) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      clearInterval(poll);
+      resolve(url);
+    };
     const timer = setTimeout(
       () => reject(new Error('Chrome did not report a debugging endpoint')),
       20000
     );
+    const poll = setInterval(() => {
+      const f = path.join(dataDir, 'DevToolsActivePort');
+      if (!fs.existsSync(f)) return;
+      const lines = fs.readFileSync(f, 'utf8').trim().split(/\r?\n/);
+      if (!/^\d+$/.test(lines[0] || '')) return;
+      finish(`ws://127.0.0.1:${lines[0]}${lines[1] || '/devtools/browser'}`);
+    }, 50);
     chrome.stderr.on('data', (chunk) => {
       buf += chunk;
       const m = /ws:\/\/[^\s]+/.exec(buf);
-      if (m) {
-        clearTimeout(timer);
-        resolve(m[0]);
-      }
+      if (m) finish(m[0]);
+    });
+    chrome.on('exit', (code) => {
+      if (done) return;
+      clearTimeout(timer);
+      clearInterval(poll);
+      reject(new Error(`Chrome exited before debugging endpoint (${code}): ${buf}`));
     });
   });
 

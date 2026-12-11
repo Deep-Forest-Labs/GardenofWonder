@@ -11,7 +11,7 @@
    Range requests pass straight to the network/CDN. Full-file fetches are
    cache-first in a separate video bucket so repeat views are instant offline. */
 
-const VERSION = 31;
+const VERSION = 32;
 const CACHE = `gw-v${VERSION}`;
 const VIDEO_CACHE = `gw-video-v${VERSION}`;
 const FONTS = 'gw-fonts';
@@ -40,10 +40,7 @@ const CORE = [
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './art/announcements/garden-year.png',
-  './art/images/planter-spring.png', './art/images/planter-summer.png',
-  './art/images/planter-fall.png', './art/images/planter-winter.png',
-  './art/images/soil-spring.png', './art/images/soil-summer.png',
-  './art/images/soil-fall.png', './art/images/soil-winter.png',
+  './art/images/plot-base.png',
   './art/images/fb-spring.png', './art/images/fb-summer.png',
   './art/images/fb-fall.png', './art/images/fb-winter.png',
   './art/images/bg-spring.jpg', './art/images/bg-summer.jpg',

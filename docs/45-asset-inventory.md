@@ -106,7 +106,7 @@ only evidence it is used at all, and the table attributes it to the table that h
 | <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/quilt.svg" width="26" height="26" alt="quilt"> | `quilt` | `0 0 24 24` | `ui-winter.js` |
 | <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/salve.svg" width="26" height="26" alt="salve"> | `salve` | `0 0 24 24` | `CRAFT_RECIPES` |
 | <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/scroll.svg" width="26" height="26" alt="scroll"> | `scroll` | `0 0 24 24` | `ui-sheet.js`, `ui-menu.js ROWS` |
-| <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/snow.svg" width="26" height="26" alt="snow"> | `snow` | `0 0 24 24` | `ui-winter.js` |
+| <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/snow.svg" width="26" height="26" alt="snow"> | `snow` | `0 0 24 24` | `ui-sheet.js`, `ui-winter.js` |
 | <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/sound.svg" width="26" height="26" alt="sound"> | `sound` | `0 0 24 24` | `ui-sheet.js AUDIO_CHANNELS` |
 | <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/sparkle.svg" width="26" height="26" alt="sparkle"> | `sparkle` | `0 0 24 24` | `ui-sheet.js`, `ui.js`, `CARD_MOTIFS`, `DATA.mutationLuck`, `DATA.upgrades` |
 | <img src="https://deep-forest-labs.github.io/GardenofWonder/art/exports/icons/sprout.svg" width="26" height="26" alt="sprout"> | `sprout` | `0 0 24 24` | `index.html`, `ui-events.js`, `ui-hollow.js`, `ui-meadow.js`, `ui-sheet.js`, `ui.js`, `CARD_MOTIFS`, `DATA.boosters`, `DATA.upgrades`, `ui-hollow.js DOCK`, `ui-meadow.js DOCK` |

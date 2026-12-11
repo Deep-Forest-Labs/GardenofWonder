@@ -5,6 +5,24 @@ not the diff — git already has the diff.
 
 ---
 
+## 2026-09-03 (art/aaa-v2) — The plots sit on one wood tile
+
+**The owner dropped a honey-wood backing and asked the planter and the soil off the flower grid.**
+The eight summer plots now share `art/images/plot-base.png` — one layer, every season, no hole for
+earth. The bloom sits on the wood. Fall's trug and Winter's frame were left alone: those rooms have
+their own verb and their own body, and a summer tile in either would be the garden wearing a costume.
+
+**Rejected:** keeping the seasonal planter+soil pair underneath or beside the new tile (two materials
+in one cell is a mess, and the ask was a replacement); stretching the PNG to hide its canvas padding
+(the opaque bounds are 14/16/15/7 percent — that padding is the drawing); downsampling the 1408²
+file (owner-supplied, same rule as announcement art). The old eight seasonal PNGs left with it.
+
+The empty-mark and lock window was retuned from the soil patch (`--soil-top` 9 / `--soil-bottom` 24)
+to the tile's opaque face (14 / 7, from `tools/png-bounds.js`). `--plant-anchor` moved from 34 to 9 so a stem still reads as
+growing from the plate, not floating in the padding above it.
+
+---
+
 ## 2026-09-02 (ruling) — The curtain and the drip: reveals become moments, and the shop learns to grow
 
 **The owner adopted recommendations 1 and 2 of the celebratory-progression pass** (pressure-tested
